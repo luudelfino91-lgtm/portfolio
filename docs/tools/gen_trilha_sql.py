@@ -54,6 +54,7 @@ for p in pages:
             d['sql'] = ref['sql']
             for k in ('ordered','nomes','empate','hoje'):
                 if ref.get(k): d[k] = True
+            if ref.get('cmpCols'): d['cmpCols'] = ref['cmpCols']
         if ref.get('resposta'): d['resposta'] = ref['resposta']
         desafios.append(d)
     lessons.append({'n': n, 'modulo': mod, 'titulo': toc[n], 'conceito': conceito, 'exemplo': exemplo,

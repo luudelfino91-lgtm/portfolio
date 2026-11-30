@@ -4,6 +4,7 @@
 # nomes    = os nomes das colunas contam (só quando o enunciado manda dar apelido)
 # empate   = o enunciado pede ordem, mas há empate na chave: a ordem não é cobrada
 # hoje     = depende de GETDATE() (referência e aluno rodam no mesmo instante)
+# cmpCols  = só estas colunas (índices, base 0) são comparadas, por posição (empate na fronteira do TOP)
 # livre    = sem correção automática: o aluno confere com `resposta`
 # resposta = texto mostrado depois (solução ou conclusão do desafio)
 
@@ -147,7 +148,8 @@ r(40,3,"SELECT c.nome AS cliente, v.nome AS vendedor, pr.nome_produto FROM clien
   resposta="Não aparecem. O INNER JOIN com vendedores descarta os pedidos com id_vendedor NULL (vendas pelo site).")
 r(41,1,"SELECT cat.nome_categoria, SUM(i.quantidade * i.preco_unitario) AS faturamento FROM categorias cat INNER JOIN produtos pr ON pr.id_categoria = cat.id_categoria INNER JOIN itens_pedido i ON i.id_produto = pr.id_produto GROUP BY cat.nome_categoria ORDER BY faturamento DESC;", ordered=True)
 r(41,2,"SELECT v.nome, COUNT(*) AS qtd_pedidos FROM vendedores v INNER JOIN pedidos p ON p.id_vendedor = v.id_vendedor GROUP BY v.nome;")
-r(41,3,"SELECT TOP 5 pr.nome_produto, SUM(i.quantidade) AS total_unidades FROM produtos pr INNER JOIN itens_pedido i ON i.id_produto = pr.id_produto GROUP BY pr.nome_produto ORDER BY total_unidades DESC;", empate=True)
+r(41,3,"SELECT TOP 5 pr.nome_produto, SUM(i.quantidade) AS total_unidades FROM produtos pr INNER JOIN itens_pedido i ON i.id_produto = pr.id_produto GROUP BY pr.nome_produto ORDER BY total_unidades DESC;", empate=True, cmpCols=[1],
+  resposta="Há empate no 5º lugar: três produtos vendem 10 unidades e só dois cabem no TOP 5. Qualquer um deles serve; a correção compara só as unidades (17, 17, 16, 10, 10).")
 r(42,1,"SELECT p.nome_produto, c.nome_categoria FROM produtos p LEFT JOIN categorias c ON p.id_categoria = c.id_categoria;")
 r(42,2,"SELECT v.nome, p.id_pedido FROM vendedores v LEFT JOIN pedidos p ON p.id_vendedor = v.id_vendedor;")
 r(42,3,"SELECT pr.nome_produto, COALESCE(SUM(i.quantidade), 0) AS unidades_vendidas FROM produtos pr LEFT JOIN itens_pedido i ON i.id_produto = pr.id_produto GROUP BY pr.nome_produto;")

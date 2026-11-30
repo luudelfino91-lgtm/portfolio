@@ -16,7 +16,7 @@ export SITE_DIR
 rc=0
 LOGDIR=${HUB_LOG_DIR:-/tmp}   # HUB_LOG_DIR evita sobrescrever os logs de outra execucao concorrente (outra worktree)
 mkdir -p "$LOGDIR"
-for t in datasets reg shell i18n_theme_privacy a11y budget_file csv sql sample exercises scenarios nouploads pix python python-pandas; do
+for t in datasets tsql reg shell i18n_theme_privacy a11y budget_file csv sql sample exercises scenarios nouploads pix python python-pandas; do
   echo "=== $t ==="; node tests/hub/$t.js > $LOGDIR/hub-$t.log 2>&1; r=$?; [ $r -ne 0 ] && rc=1
   echo "exit=$r"
   grep -c '^PASS' $LOGDIR/hub-$t.log | sed 's/^/PASS: /'; grep -c '^FAIL' $LOGDIR/hub-$t.log | sed 's/^/FAIL: /'; grep -c '^N/A' $LOGDIR/hub-$t.log | sed 's/^/N\/A: /'

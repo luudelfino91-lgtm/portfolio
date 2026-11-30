@@ -264,6 +264,7 @@ Conteúdo da **Trilha de SQL** (50 lições, 5 módulos, 150 desafios), em portu
 | `ordered` | a ordem das linhas conta (só onde não há empate na chave) |
 | `nomes` | os nomes das colunas contam (o enunciado manda dar apelido); senão a comparação é por posição e valor |
 | `empate` | o enunciado pede ordem, mas há empate na chave: a ordem não é cobrada |
+| `cmpCols` | só estas colunas (índices base 0) são comparadas, por posição; usado quando há empate na fronteira do `TOP` (41.3) |
 | `hoje` | usa `GETDATE()`: gabarito e aluno rodam no mesmo instante |
 | `livre` | sem correção automática (pergunta de conclusão); o aluno confere com `resposta` |
 

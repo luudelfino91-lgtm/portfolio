@@ -1230,7 +1230,11 @@
      "n": 3,
      "enunciado": "Quais são os 5 produtos mais vendidos em unidades (nome e total de unidades)? Confira se há empate no 5º lugar.",
      "sql": "SELECT TOP 5 pr.nome_produto, SUM(i.quantidade) AS total_unidades FROM produtos pr INNER JOIN itens_pedido i ON i.id_produto = pr.id_produto GROUP BY pr.nome_produto ORDER BY total_unidades DESC;",
-     "empate": true
+     "empate": true,
+     "cmpCols": [
+      1
+     ],
+     "resposta": "Há empate no 5º lugar: três produtos vendem 10 unidades e só dois cabem no TOP 5. Qualquer um deles serve; a correção compara só as unidades (17, 17, 16, 10, 10)."
     }
    ]
   },
