@@ -1,0 +1,1485 @@
+{
+ "versao": 1,
+ "base": "lojasql",
+ "idioma": "pt",
+ "modulos": [
+  {
+   "n": 1,
+   "titulo": "Primeiros passos",
+   "descricao": "Ler dados, escolher colunas e ordenar",
+   "licoes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "n": 2,
+   "titulo": "Filtrando dados",
+   "descricao": "WHERE e todos os seus operadores",
+   "licoes": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "n": 3,
+   "titulo": "Funções",
+   "descricao": "Texto, números, datas, NULL e CASE",
+   "licoes": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ]
+  },
+  {
+   "n": 4,
+   "titulo": "Agregações",
+   "descricao": "Resumir dados com COUNT, SUM, GROUP BY e HAVING",
+   "licoes": [
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+   ]
+  },
+  {
+   "n": 5,
+   "titulo": "Joins",
+   "descricao": "Cruzar tabelas, do INNER JOIN ao CROSS JOIN",
+   "licoes": [
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+   ]
+  }
+ ],
+ "licoes": [
+  {
+   "n": 1,
+   "modulo": 1,
+   "titulo": "Seu primeiro SELECT",
+   "conceito": "O SELECT é o comando para consultar dados. O asterisco * significa \"todas as colunas\" e o FROM diz de qual tabela os dados vêm. Praticamente toda consulta que você vai escrever começa assim.",
+   "exemplo": "SELECT * FROM produtos;",
+   "resultado": "24 linhas, mostrando as 5 primeiras",
+   "notas": [
+    {
+     "tipo": "DICA",
+     "texto": "O ponto e vírgula marca o fim do comando. No SQL Server ele é opcional, mas é um ótimo hábito."
+    }
+   ],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Mostre todos os dados da tabela clientes .",
+     "sql": "SELECT * FROM clientes;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Mostre todos os dados da tabela categorias . Quantas categorias existem?",
+     "sql": "SELECT * FROM categorias;",
+     "resposta": "Existem 6 categorias."
+    },
+    {
+     "n": 3,
+     "enunciado": "Explore as tabelas pedidos , itens_pedido , vendedores e faixas_preco e anote quais colunas cada uma tem.",
+     "livre": true,
+     "resposta": "pedidos: id_pedido, id_cliente, id_vendedor, data_pedido, status. itens_pedido: id_item, id_pedido, id_produto, quantidade, preco_unitario. vendedores: id_vendedor, nome, cargo, salario, data_admissao, id_gerente. faixas_preco: id_faixa, nome_faixa, preco_min, preco_max."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "modulo": 1,
+   "titulo": "Escolhendo colunas",
+   "conceito": "Na prática, quase nunca precisamos de todas as colunas. Liste só as que interessam, separadas por vírgula, na ordem em que quer vê-las. Consultas enxutas são mais rápidas e mais fáceis de ler.",
+   "exemplo": "SELECT nome_produto, preco\nFROM produtos;",
+   "resultado": "24 linhas, mostrando as 5 primeiras",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Mostre apenas o nome e o e-mail dos clientes.",
+     "sql": "SELECT nome, email FROM clientes;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Mostre nome, cargo e salário dos vendedores.",
+     "sql": "SELECT nome, cargo, salario FROM vendedores;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Mostre o status e a data de cada pedido, com o status aparecendo primeiro.",
+     "sql": "SELECT status, data_pedido FROM pedidos;"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "modulo": 1,
+   "titulo": "Apelidos com AS",
+   "conceito": "AS dá um nome temporário (alias) para a coluna no resultado. Não muda nada na tabela, só o que aparece na tela. Se o apelido tiver espaço ou acento, coloque entre colchetes [ ] .",
+   "exemplo": "SELECT nome_produto AS produto,\n       preco        AS [preço de venda]\nFROM produtos;",
+   "resultado": "24 linhas, mostrando as 5 primeiras",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Mostre o nome dos clientes com o apelido cliente e a cidade com o apelido municipio .",
+     "sql": "SELECT nome AS cliente, cidade AS municipio FROM clientes;",
+     "nomes": true
+    },
+    {
+     "n": 2,
+     "enunciado": "Mostre nome e salário dos vendedores, chamando o salário de [salário mensal] .",
+     "sql": "SELECT nome, salario AS [salário mensal] FROM vendedores;",
+     "nomes": true
+    },
+    {
+     "n": 3,
+     "enunciado": "Mostre id_pedido como numero_pedido e data_pedido como [data da compra] .",
+     "sql": "SELECT id_pedido AS numero_pedido, data_pedido AS [data da compra] FROM pedidos;",
+     "nomes": true
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "modulo": 1,
+   "titulo": "Removendo repetições com DISTINCT",
+   "conceito": "DISTINCT remove as linhas repetidas do resultado. É o jeito mais rápido de descobrir \"quais valores diferentes existem\" em uma coluna.",
+   "exemplo": "SELECT DISTINCT cargo\nFROM vendedores;",
+   "resultado": "4 linhas. Sem ORDER BY, a ordem das linhas pode variar",
+   "notas": [
+    {
+     "tipo": "DICA",
+     "texto": "Com mais de uma coluna, o DISTINCT olha a combinação delas, não cada coluna separada."
+    }
+   ],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Liste, sem repetição, os estados onde há clientes.",
+     "sql": "SELECT DISTINCT estado FROM clientes;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Quais status de pedido existem?",
+     "sql": "SELECT DISTINCT status FROM pedidos;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Liste as combinações únicas de cidade e estado dos clientes.",
+     "sql": "SELECT DISTINCT cidade, estado FROM clientes;"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "modulo": 1,
+   "titulo": "Limitando linhas com TOP",
+   "conceito": "TOP n traz só as n primeiras linhas do resultado. Perfeito para dar uma espiada em uma tabela sem carregar tudo, o que faz diferença quando a tabela tem milhões de linhas. Sem ORDER BY (próxima lição), \"as primeiras\" são as que o banco encontrar primeiro.",
+   "exemplo": "SELECT TOP 5 *\nFROM produtos;",
+   "resultado": "5 linhas",
+   "notas": [
+    {
+     "tipo": "DICA",
+     "texto": "No MySQL, PostgreSQL e SQLite o equivalente é o LIMIT no final: SELECT * FROM produtos LIMIT 5;"
+    }
+   ],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Mostre os 3 primeiros clientes da tabela.",
+     "sql": "SELECT TOP 3 * FROM clientes;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Mostre os 10 primeiros itens de pedido.",
+     "sql": "SELECT TOP 10 * FROM itens_pedido;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Mostre só o nome e o preço dos 7 primeiros produtos.",
+     "sql": "SELECT TOP 7 nome_produto, preco FROM produtos;"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "modulo": 1,
+   "titulo": "Ordenando com ORDER BY",
+   "conceito": "ORDER BY ordena o resultado. ASC é crescente (o padrão) e DESC é decrescente. Sem ORDER BY , o banco não garante ordem nenhuma.",
+   "exemplo": "SELECT nome_produto, preco\nFROM produtos\nORDER BY preco DESC;",
+   "resultado": "24 linhas, mostrando as 5 primeiras",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Liste os clientes em ordem alfabética pelo nome.",
+     "sql": "SELECT * FROM clientes ORDER BY nome;",
+     "ordered": true
+    },
+    {
+     "n": 2,
+     "enunciado": "Liste os vendedores do maior para o menor salário.",
+     "sql": "SELECT * FROM vendedores ORDER BY salario DESC;",
+     "ordered": true
+    },
+    {
+     "n": 3,
+     "enunciado": "Mostre os 5 produtos mais baratos (nome e preço). Dica: combine TOP com ORDER BY .",
+     "sql": "SELECT TOP 5 nome_produto, preco FROM produtos ORDER BY preco;",
+     "empate": true
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "modulo": 1,
+   "titulo": "Ordenando por várias colunas",
+   "conceito": "Dá para ordenar por mais de uma coluna: o banco ordena pela primeira e, em caso de empate, usa a segunda, e assim por diante. Cada coluna pode ter a sua própria direção ( ASC ou DESC ).",
+   "exemplo": "SELECT nome, estado, cidade\nFROM clientes\nORDER BY estado, cidade, nome;",
+   "resultado": "20 linhas, mostrando as 5 primeiras",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Liste os clientes ordenados por estado e, dentro de cada estado, por nome.",
+     "sql": "SELECT * FROM clientes ORDER BY estado, nome;",
+     "ordered": true
+    },
+    {
+     "n": 2,
+     "enunciado": "Liste os produtos por id_categoria crescente e, dentro dela, por preço decrescente.",
+     "sql": "SELECT * FROM produtos ORDER BY id_categoria, preco DESC;",
+     "ordered": true
+    },
+    {
+     "n": 3,
+     "enunciado": "Liste os pedidos por status e, dentro de cada status, do mais recente para o mais antigo.",
+     "sql": "SELECT * FROM pedidos ORDER BY status, data_pedido DESC;",
+     "empate": true
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "modulo": 1,
+   "titulo": "Colunas calculadas",
+   "conceito": "Você pode fazer contas direto no SELECT com + - * / . O resultado vira uma coluna nova, que só existe na consulta. Sempre dê um apelido para ela.",
+   "exemplo": "SELECT nome_produto,\n       preco,\n       preco * 0.9 AS preco_com_desconto\nFROM produtos;",
+   "resultado": "24 linhas, mostrando as 5 primeiras",
+   "notas": [
+    {
+     "tipo": "DICA",
+     "texto": "Divisão entre inteiros descarta os decimais: 7 / 2 = 3. Use 7 / 2.0 para obter 3.5 (o SQL Server mostra 3.500000)."
+    }
+   ],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Mostre o nome de cada produto e o valor parado em estoque (preço × estoque), com o apelido valor_estoque .",
+     "sql": "SELECT nome_produto, preco * estoque AS valor_estoque FROM produtos;",
+     "nomes": true
+    },
+    {
+     "n": 2,
+     "enunciado": "Na tabela itens_pedido , mostre id_pedido , id_produto e o subtotal de cada item (quantidade × preço unitário).",
+     "sql": "SELECT id_pedido, id_produto, quantidade * preco_unitario AS subtotal FROM itens_pedido;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Mostre nome e salário dos vendedores e quanto ficaria o salário com 8% de aumento.",
+     "sql": "SELECT nome, salario, salario * 1.08 AS salario_com_aumento FROM vendedores;"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "modulo": 2,
+   "titulo": "Filtrando com WHERE",
+   "conceito": "WHERE filtra as linhas: só volta o que satisfaz a condição. Textos e datas vão entre aspas simples ' '.",
+   "exemplo": "SELECT *\nFROM clientes\nWHERE estado = 'PR';",
+   "resultado": "4 linhas",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Mostre os clientes que moram na cidade de São Paulo.",
+     "sql": "SELECT * FROM clientes WHERE cidade = 'São Paulo';"
+    },
+    {
+     "n": 2,
+     "enunciado": "Mostre os pedidos com status Cancelado.",
+     "sql": "SELECT * FROM pedidos WHERE status = 'Cancelado';"
+    },
+    {
+     "n": 3,
+     "enunciado": "Mostre o nome, o preço e o estoque do produto chamado Air Fryer 4L.",
+     "sql": "SELECT nome_produto, preco, estoque FROM produtos WHERE nome_produto = 'Air Fryer 4L';"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "modulo": 2,
+   "titulo": "Comparando números",
+   "conceito": "Os operadores de comparação são: = igual, <> diferente, > maior, < menor, >= maior ou igual e <= menor ou igual. Números não levam aspas.",
+   "exemplo": "SELECT nome_produto, preco\nFROM produtos\nWHERE preco > 1000;",
+   "resultado": "4 linhas",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Liste os produtos que custam menos de R$ 100.",
+     "sql": "SELECT * FROM produtos WHERE preco < 100;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Liste os produtos sem estoque.",
+     "sql": "SELECT * FROM produtos WHERE estoque = 0;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Liste os pedidos cujo status é diferente de Entregue.",
+     "sql": "SELECT * FROM pedidos WHERE status <> 'Entregue';"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "modulo": 2,
+   "titulo": "Combinando condições com AND",
+   "conceito": "AND junta condições: a linha só aparece se todas forem verdadeiras ao mesmo tempo.",
+   "exemplo": "SELECT *\nFROM produtos\nWHERE id_categoria = 2\n  AND preco < 500;",
+   "resultado": "4 linhas",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Liste os produtos da categoria 1 com estoque maior que 10.",
+     "sql": "SELECT * FROM produtos WHERE id_categoria = 1 AND estoque > 10;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Liste os pedidos do vendedor 2 que estão com status Entregue.",
+     "sql": "SELECT * FROM pedidos WHERE id_vendedor = 2 AND status = 'Entregue';"
+    },
+    {
+     "n": 3,
+     "enunciado": "Liste os itens de pedido com quantidade maior que 1 e preço unitário acima de R$ 300.",
+     "sql": "SELECT * FROM itens_pedido WHERE quantidade > 1 AND preco_unitario > 300;"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "modulo": 2,
+   "titulo": "OR e o poder dos parênteses",
+   "conceito": "Com OR , basta uma condição ser verdadeira. Ao misturar AND e OR , use parênteses: o AND é avaliado antes do OR , e esquecer isso é uma das causas mais comuns de resultado errado.",
+   "exemplo": "SELECT *\nFROM clientes\nWHERE estado = 'RJ' OR estado = 'MG';",
+   "resultado": "4 linhas",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Liste os pedidos com status Cancelado ou Pendente.",
+     "sql": "SELECT * FROM pedidos WHERE status = 'Cancelado' OR status = 'Pendente';"
+    },
+    {
+     "n": 2,
+     "enunciado": "Liste os produtos da categoria 3 ou que custem mais de R$ 2.000.",
+     "sql": "SELECT * FROM produtos WHERE id_categoria = 3 OR preco > 2000;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Liste os produtos das categorias 4 ou 5 que estejam sem estoque. Teste com e sem parênteses e compare.",
+     "sql": "SELECT * FROM produtos WHERE (id_categoria = 4 OR id_categoria = 5) AND estoque = 0;",
+     "resposta": "Com parênteses, o OR é resolvido primeiro. Sem eles, o AND é avaliado antes e a consulta devolve também produtos da categoria 4 que têm estoque."
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "modulo": 2,
+   "titulo": "Invertendo com NOT",
+   "conceito": "NOT inverte uma condição: NOT estado = 'SP' é o mesmo que estado <> 'SP' . Ele fica ainda mais útil junto com IN , LIKE e BETWEEN , que vêm nas próximas lições.",
+   "exemplo": "SELECT nome, cargo\nFROM vendedores\nWHERE NOT cargo = 'Vendedor';",
+   "resultado": "3 linhas",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Liste os clientes que não são do estado PR.",
+     "sql": "SELECT * FROM clientes WHERE NOT estado = 'PR';"
+    },
+    {
+     "n": 2,
+     "enunciado": "Liste os pedidos que não estão com status Entregue, usando NOT.",
+     "sql": "SELECT * FROM pedidos WHERE NOT status = 'Entregue';"
+    },
+    {
+     "n": 3,
+     "enunciado": "Liste os produtos que NÃO são da categoria 1 e que custam mais de R$ 300.",
+     "sql": "SELECT * FROM produtos WHERE NOT id_categoria = 1 AND preco > 300;"
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "modulo": 2,
+   "titulo": "Listas de valores com IN",
+   "conceito": "IN testa se o valor está dentro de uma lista e substitui vários OR seguidos. NOT IN faz o contrário.",
+   "exemplo": "SELECT nome, estado\nFROM clientes\nWHERE estado IN ('RS', 'SC', 'PR');",
+   "resultado": "7 linhas, mostrando as 5 primeiras",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Liste os produtos com id_produto 1, 6, 9 e 17.",
+     "sql": "SELECT * FROM produtos WHERE id_produto IN (1, 6, 9, 17);"
+    },
+    {
+     "n": 2,
+     "enunciado": "Liste os clientes das cidades Recife, Salvador e Fortaleza.",
+     "sql": "SELECT * FROM clientes WHERE cidade IN ('Recife', 'Salvador', 'Fortaleza');"
+    },
+    {
+     "n": 3,
+     "enunciado": "Liste os pedidos cujo status não seja Entregue nem Cancelado.",
+     "sql": "SELECT * FROM pedidos WHERE status NOT IN ('Entregue', 'Cancelado');"
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "modulo": 2,
+   "titulo": "Faixas com BETWEEN",
+   "conceito": "BETWEEN a AND b pega valores dentro de uma faixa, incluindo os dois extremos. É o mesmo que >= a AND <= b , só que mais legível.",
+   "exemplo": "SELECT nome_produto, preco\nFROM produtos\nWHERE preco BETWEEN 100 AND 300;",
+   "resultado": "7 linhas, mostrando as 5 primeiras",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Liste os produtos com estoque entre 10 e 30 unidades.",
+     "sql": "SELECT * FROM produtos WHERE estoque BETWEEN 10 AND 30;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Liste os vendedores com salário entre R$ 3.500 e R$ 4.500.",
+     "sql": "SELECT * FROM vendedores WHERE salario BETWEEN 3500 AND 4500;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Liste os produtos com preço FORA da faixa de R$ 100 a R$ 1.000.",
+     "sql": "SELECT * FROM produtos WHERE preco NOT BETWEEN 100 AND 1000;"
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "modulo": 2,
+   "titulo": "Buscando texto com LIKE (início e fim)",
+   "conceito": "LIKE busca padrões em texto. O % representa qualquer quantidade de caracteres: 'A%' começa com A e '%a' termina com a.",
+   "exemplo": "SELECT nome\nFROM clientes\nWHERE nome LIKE 'M%';",
+   "resultado": "1 linha",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Liste os produtos cujo nome começa com Livro.",
+     "sql": "SELECT * FROM produtos WHERE nome_produto LIKE 'Livro%';"
+    },
+    {
+     "n": 2,
+     "enunciado": "Liste os clientes com e-mail do Gmail (terminam com @gmail.com).",
+     "sql": "SELECT * FROM clientes WHERE email LIKE '%@gmail.com';"
+    },
+    {
+     "n": 3,
+     "enunciado": "Liste os clientes cujo nome termina com a letra s.",
+     "sql": "SELECT * FROM clientes WHERE nome LIKE '%s';"
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "modulo": 2,
+   "titulo": "LIKE avançado: contém e o curinga _",
+   "conceito": "'%texto%' encontra o texto em qualquer posição. Já o _ (underline) vale exatamente um caractere qualquer.",
+   "exemplo": "SELECT nome_produto\nFROM produtos\nWHERE nome_produto LIKE '%Notebook%';",
+   "resultado": "2 linhas",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Liste os produtos que têm a palavra polegadas no nome.",
+     "sql": "SELECT * FROM produtos WHERE nome_produto LIKE '%polegadas%';"
+    },
+    {
+     "n": 2,
+     "enunciado": "Liste os clientes cuja segunda letra do nome é a.",
+     "sql": "SELECT * FROM clientes WHERE nome LIKE '_a%';"
+    },
+    {
+     "n": 3,
+     "enunciado": "Liste os produtos que NÃO contêm a palavra Livro no nome.",
+     "sql": "SELECT * FROM produtos WHERE nome_produto NOT LIKE '%Livro%';"
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "modulo": 2,
+   "titulo": "Lidando com NULL",
+   "conceito": "NULL significa \"sem valor / desconhecido\". Não é zero nem texto vazio. Por isso nunca use = NULL : use IS NULL ou IS NOT NULL .",
+   "exemplo": "SELECT nome_produto\nFROM produtos\nWHERE id_categoria IS NULL;",
+   "resultado": "1 linha",
+   "notas": [
+    {
+     "tipo": "DICA",
+     "texto": "Teste WHERE email = NULL e veja: não dá erro, mas também não volta nenhuma linha."
+    }
+   ],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Liste os clientes sem e-mail cadastrado.",
+     "sql": "SELECT * FROM clientes WHERE email IS NULL;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Liste os pedidos feitos sem vendedor (vendas pelo site).",
+     "sql": "SELECT * FROM pedidos WHERE id_vendedor IS NULL;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Liste os vendedores que têm um gerente definido.",
+     "sql": "SELECT * FROM vendedores WHERE id_gerente IS NOT NULL;"
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "modulo": 2,
+   "titulo": "Filtrando datas",
+   "conceito": "Datas são escritas entre aspas no formato 'AAAA-MM-DD' (ano-mês-dia). Elas funcionam com = , > , < e BETWEEN , do mesmo jeito que números.",
+   "exemplo": "SELECT *\nFROM pedidos\nWHERE data_pedido >= '2026-01-01';",
+   "resultado": "13 linhas, mostrando as 5 primeiras",
+   "notas": [
+    {
+     "tipo": "DICA",
+     "texto": "As datas da LojaSQL são do tipo DATE (sem hora). Se a coluna tiver hora ( DATETIME ), BETWEEN '2025-04-01' AND '2025-04-30' perde o que aconteceu depois da meia-noite do dia 30; o seguro é >= '2025-04-01' AND < '2025-05-01' ."
+    }
+   ],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Liste os clientes cadastrados a partir de 2025.",
+     "sql": "SELECT * FROM clientes WHERE data_cadastro >= '2025-01-01';"
+    },
+    {
+     "n": 2,
+     "enunciado": "Liste os pedidos feitos em abril de 2025.",
+     "sql": "SELECT * FROM pedidos WHERE data_pedido >= '2025-04-01' AND data_pedido < '2025-05-01';"
+    },
+    {
+     "n": 3,
+     "enunciado": "Liste os clientes nascidos antes de 1990.",
+     "sql": "SELECT * FROM clientes WHERE data_nascimento < '1990-01-01';"
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "modulo": 2,
+   "titulo": "Revisão: juntando tudo até aqui",
+   "conceito": "A ordem das cláusulas é fixa: SELECT (com TOP logo depois) → FROM → WHERE → ORDER BY . Com essas peças você já responde muita pergunta de negócio.",
+   "exemplo": "SELECT TOP 3 nome_produto, preco\nFROM produtos\nWHERE estoque > 0\nORDER BY preco DESC;",
+   "resultado": "3 linhas",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Mostre os 5 clientes cadastrados mais recentemente (nome e data de cadastro).",
+     "sql": "SELECT TOP 5 nome, data_cadastro FROM clientes ORDER BY data_cadastro DESC;",
+     "ordered": true
+    },
+    {
+     "n": 2,
+     "enunciado": "Mostre os 3 produtos mais caros da categoria 2 que têm estoque.",
+     "sql": "SELECT TOP 3 * FROM produtos WHERE id_categoria = 2 AND estoque > 0 ORDER BY preco DESC;",
+     "ordered": true
+    },
+    {
+     "n": 3,
+     "enunciado": "Liste os pedidos entregues em 2026, do mais antigo para o mais recente.",
+     "sql": "SELECT * FROM pedidos WHERE status = 'Entregue' AND data_pedido >= '2026-01-01' AND data_pedido < '2027-01-01' ORDER BY data_pedido;",
+     "empate": true
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "modulo": 3,
+   "titulo": "Funções de texto: UPPER, LOWER e LEN",
+   "conceito": "Funções transformam valores. UPPER() deixa em maiúsculas, LOWER() em minúsculas e LEN() conta os caracteres.",
+   "exemplo": "SELECT nome,\n       UPPER(nome) AS nome_maiusculo,\n       LEN(nome)   AS tamanho\nFROM clientes;",
+   "resultado": "20 linhas, mostrando as 5 primeiras",
+   "notas": [
+    {
+     "tipo": "DICA",
+     "texto": "No PostgreSQL e no SQLite, o LEN se chama LENGTH . No MySQL, use CHAR_LENGTH : lá o LENGTH conta bytes, e letra com acento vale 2."
+    }
+   ],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Mostre o nome dos produtos em letras maiúsculas.",
+     "sql": "SELECT UPPER(nome_produto) AS nome_maiusculo FROM produtos;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Mostre o e-mail dos clientes em minúsculas e quantos caracteres cada um tem.",
+     "sql": "SELECT LOWER(email) AS email_minusculo, LEN(email) AS tamanho FROM clientes;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Liste os produtos cujo nome tem mais de 20 caracteres.",
+     "sql": "SELECT * FROM produtos WHERE LEN(nome_produto) > 20;"
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "modulo": 3,
+   "titulo": "Montando textos: CONCAT, LEFT e SUBSTRING",
+   "conceito": "CONCAT() junta textos. LEFT(texto, n) pega os n primeiros caracteres, RIGHT pega os últimos e SUBSTRING(texto, início, qtd) recorta um pedaço do meio.",
+   "exemplo": "SELECT CONCAT(cidade, ' - ', estado) AS local\nFROM clientes;",
+   "resultado": "20 linhas, mostrando as 5 primeiras",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Mostre uma coluna com o texto Ana Souza (SP) para cada cliente.",
+     "sql": "SELECT CONCAT(nome, ' (', estado, ')') AS cliente_estado FROM clientes;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Mostre o título dos livros sem a palavra Livro do início (ex.: Livro SQL para Iniciantes vira SQL para Iniciantes). Dica: o título começa no 7º caractere.",
+     "sql": "SELECT SUBSTRING(nome_produto, 7, LEN(nome_produto)) AS titulo FROM produtos WHERE nome_produto LIKE 'Livro%';"
+    },
+    {
+     "n": 3,
+     "enunciado": "Crie um código para cada vendedor: as 3 primeiras letras do nome + o id (ex.: Rob1).",
+     "sql": "SELECT CONCAT(LEFT(nome, 3), id_vendedor) AS codigo FROM vendedores;"
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "modulo": 3,
+   "titulo": "Números: ROUND e CAST",
+   "conceito": "ROUND(valor, casas) arredonda. CAST(valor AS tipo) converte um tipo em outro: número para inteiro ( INT ), para texto ( VARCHAR ) ou para decimal com as casas que você quiser ( DECIMAL(10,2) ).",
+   "exemplo": "SELECT nome_produto,\n       preco,\n       preco * 0.85                        AS com_desconto,\n       ROUND(preco * 0.85, 1)              AS arredondado,\n       CAST(preco * 0.85 AS DECIMAL(10,2)) AS formatado\nFROM produtos;",
+   "resultado": "24 linhas, mostrando as 5 primeiras",
+   "notas": [
+    {
+     "tipo": "DICA",
+     "texto": "Repare na coluna arredondado : o ROUND arredonda, mas mantém as casas decimais do tipo (1869.9000). Para exibir só 2 casas, use CAST(... AS DECIMAL(10,2)) ."
+    }
+   ],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Mostre o preço de cada produto dividido em 10 parcelas, exibido com 2 casas decimais.",
+     "sql": "SELECT nome_produto, CAST(preco / 10 AS DECIMAL(10,2)) AS parcela FROM produtos;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Mostre o salário dos vendedores convertido para número inteiro.",
+     "sql": "SELECT nome, CAST(salario AS INT) AS salario_inteiro FROM vendedores;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Monte o texto Pedido 1 - Entregue para cada pedido usando CAST e o operador +. Atenção: no SQL Server, número + texto dá erro.",
+     "sql": "SELECT 'Pedido ' + CAST(id_pedido AS VARCHAR(10)) + ' - ' + status AS descricao FROM pedidos;"
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "modulo": 3,
+   "titulo": "Datas: YEAR, MONTH e DAY",
+   "conceito": "YEAR() , MONTH() e DAY() extraem partes de uma data. São muito usadas para filtrar e agrupar por período.",
+   "exemplo": "SELECT id_pedido,\n       data_pedido,\n       YEAR(data_pedido) AS ano,\n       MONTH(data_pedido) AS mes\nFROM pedidos;",
+   "resultado": "40 linhas, mostrando as 5 primeiras",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Mostre o nome dos clientes e o ano em que nasceram.",
+     "sql": "SELECT nome, YEAR(data_nascimento) AS ano_nascimento FROM clientes;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Liste os pedidos feitos em 2025 usando YEAR() .",
+     "sql": "SELECT * FROM pedidos WHERE YEAR(data_pedido) = 2025;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Liste os pedidos feitos em qualquer mês de dezembro.",
+     "sql": "SELECT * FROM pedidos WHERE MONTH(data_pedido) = 12;"
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "modulo": 3,
+   "titulo": "Datas: GETDATE e DATEDIFF",
+   "conceito": "GETDATE() retorna a data e hora de agora. DATEDIFF(unidade, início, fim) calcula a diferença entre duas datas na unidade que você escolher: DAY , MONTH , YEAR ...",
+   "exemplo": "SELECT nome,\n       data_admissao,\n       DATEDIFF(MONTH, data_admissao, GETDATE()) AS meses_de_casa\nFROM vendedores;",
+   "resultado": "6 linhas, mostrando as 5 primeiras. Os números mudam conforme a data de hoje",
+   "notas": [
+    {
+     "tipo": "DICA",
+     "texto": "DATEDIFF(YEAR, ...) só conta \"viradas de ano\": a idade pode sair 1 ano a mais antes do aniversário, e de fevereiro de 2023 a novembro de 2026 ele devolve 3, embora já sejam 3 anos e 9 meses. Para tempo de casa, conte em meses."
+    }
+   ],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Mostre há quantos dias cada cliente está cadastrado.",
+     "sql": "SELECT nome, DATEDIFF(DAY, data_cadastro, GETDATE()) AS dias_cadastrado FROM clientes;",
+     "hoje": true
+    },
+    {
+     "n": 2,
+     "enunciado": "Mostre a idade aproximada de cada cliente.",
+     "sql": "SELECT nome, DATEDIFF(YEAR, data_nascimento, GETDATE()) AS idade_aprox FROM clientes;",
+     "hoje": true
+    },
+    {
+     "n": 3,
+     "enunciado": "Liste os vendedores com mais de 3 anos de empresa. Dica: conte em meses, não em anos (releia a dica acima).",
+     "sql": "SELECT * FROM vendedores WHERE DATEDIFF(MONTH, data_admissao, GETDATE()) > 36;",
+     "hoje": true
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "modulo": 3,
+   "titulo": "Tratando NULL com COALESCE",
+   "conceito": "COALESCE(valor, substituto) troca o NULL por outro valor na exibição. O ISNULL() faz o mesmo no SQL Server, mas o COALESCE funciona em todos os bancos.",
+   "exemplo": "SELECT nome,\n       COALESCE(email, 'sem e-mail') AS email\nFROM clientes;",
+   "resultado": "20 linhas, mostrando as 5 primeiras",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Mostre os produtos e o id_categoria ; onde for NULL, mostre 0.",
+     "sql": "SELECT nome_produto, COALESCE(id_categoria, 0) AS id_categoria FROM produtos;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Mostre os vendedores e o id do gerente, trocando NULL por 0.",
+     "sql": "SELECT nome, COALESCE(id_gerente, 0) AS id_gerente FROM vendedores;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Mostre cada pedido e o vendedor; quando não houver vendedor, mostre o texto Site. Dica: o id é número e Site é texto.",
+     "sql": "SELECT id_pedido, COALESCE(CAST(id_vendedor AS VARCHAR(10)), 'Site') AS vendedor FROM pedidos;"
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "modulo": 3,
+   "titulo": "Lógica condicional com CASE",
+   "conceito": "CASE cria um \"se... então...\" dentro da consulta. As condições são testadas em ordem e a primeira verdadeira vence. O ELSE cobre todo o resto.",
+   "exemplo": "SELECT nome_produto, estoque,\n       CASE WHEN estoque = 0 THEN 'Esgotado'\n            WHEN estoque < 10 THEN 'Baixo'\n            ELSE 'OK'\n       END AS situacao_estoque\nFROM produtos;",
+   "resultado": "24 linhas, mostrando as 5 primeiras",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Classifique os produtos em Barato (até R$ 100), Médio (até R$ 1.000) e Caro (acima disso).",
+     "sql": "SELECT nome_produto, preco, CASE WHEN preco <= 100 THEN 'Barato' WHEN preco <= 1000 THEN 'Médio' ELSE 'Caro' END AS faixa FROM produtos;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Mostre os pedidos com uma coluna finalizado : Sim se o status for Entregue ou Cancelado, Não caso contrário.",
+     "sql": "SELECT id_pedido, status, CASE WHEN status IN ('Entregue', 'Cancelado') THEN 'Sim' ELSE 'Não' END AS finalizado FROM pedidos;",
+     "nomes": true
+    },
+    {
+     "n": 3,
+     "enunciado": "Classifique os clientes em Geração Z (nascidos a partir de 1997) ou Millennial.",
+     "sql": "SELECT nome, data_nascimento, CASE WHEN data_nascimento >= '1997-01-01' THEN 'Geração Z' ELSE 'Millennial' END AS geracao FROM clientes;"
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "modulo": 4,
+   "titulo": "Contando com COUNT",
+   "conceito": "Funções de agregação resumem várias linhas em uma só. COUNT(*) conta linhas; COUNT(coluna) conta apenas os valores que não são NULL.",
+   "exemplo": "SELECT COUNT(*)     AS total_clientes,\n       COUNT(email) AS com_email\nFROM clientes;",
+   "resultado": "1 linha",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Quantos produtos existem?",
+     "sql": "SELECT COUNT(*) FROM produtos;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Quantos pedidos foram cancelados?",
+     "sql": "SELECT COUNT(*) FROM pedidos WHERE status = 'Cancelado';"
+    },
+    {
+     "n": 3,
+     "enunciado": "Quantos pedidos têm vendedor informado? Use o COUNT na coluna certa, sem WHERE.",
+     "sql": "SELECT COUNT(id_vendedor) FROM pedidos;"
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "modulo": 4,
+   "titulo": "Somando e tirando a média: SUM e AVG",
+   "conceito": "SUM() soma e AVG() calcula a média. Os dois ignoram valores NULL.",
+   "exemplo": "-- só os livros (categoria 3)\nSELECT SUM(estoque) AS unidades_em_estoque,\n       AVG(preco)   AS preco_medio\nFROM produtos\nWHERE id_categoria = 3;",
+   "resultado": "1 linha",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Qual é a soma de todos os salários dos vendedores?",
+     "sql": "SELECT SUM(salario) FROM vendedores;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Qual o faturamento total (quantidade × preço unitário) de todos os itens vendidos?",
+     "sql": "SELECT SUM(quantidade * preco_unitario) FROM itens_pedido;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Qual a quantidade média de unidades por item de pedido? Repare que quantidade é INT: o resultado faz sentido? Ajuste para ver as casas decimais.",
+     "sql": "SELECT AVG(CAST(quantidade AS DECIMAL(10,2))) FROM itens_pedido;",
+     "resposta": "AVG de uma coluna INT devolve inteiro no SQL Server (as casas decimais são descartadas). Converta com CAST ou multiplique por 1.0 para ver a média real."
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "modulo": 4,
+   "titulo": "Mínimo e máximo: MIN e MAX",
+   "conceito": "MIN() e MAX() retornam o menor e o maior valor. Funcionam com números, datas e até textos.",
+   "exemplo": "SELECT MIN(preco) AS mais_barato,\n       MAX(preco) AS mais_caro\nFROM produtos;",
+   "resultado": "1 linha",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Qual a data do primeiro e do último pedido?",
+     "sql": "SELECT MIN(data_pedido), MAX(data_pedido) FROM pedidos;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Qual o maior e o menor salário entre os vendedores?",
+     "sql": "SELECT MAX(salario), MIN(salario) FROM vendedores;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Qual a data de nascimento do cliente mais novo?",
+     "sql": "SELECT MAX(data_nascimento) FROM clientes;"
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "modulo": 4,
+   "titulo": "Agrupando com GROUP BY",
+   "conceito": "GROUP BY junta as linhas com o mesmo valor e aplica a agregação em cada grupo. Regra de ouro: toda coluna do SELECT que não está dentro de uma agregação precisa estar no GROUP BY .",
+   "exemplo": "SELECT estado, COUNT(*) AS qtd_clientes\nFROM clientes\nGROUP BY estado;",
+   "resultado": "11 linhas, mostrando as 5 primeiras. Sem ORDER BY, a ordem das linhas pode variar",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Quantos pedidos existem em cada status?",
+     "sql": "SELECT status, COUNT(*) AS qtd FROM pedidos GROUP BY status;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Quantos produtos e qual o preço médio por id_categoria ?",
+     "sql": "SELECT id_categoria, COUNT(*) AS qtd_produtos, AVG(preco) AS preco_medio FROM produtos GROUP BY id_categoria;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Quanto cada pedido faturou? Mostre id_pedido e o total.",
+     "sql": "SELECT id_pedido, SUM(quantidade * preco_unitario) AS total FROM itens_pedido GROUP BY id_pedido;"
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "modulo": 4,
+   "titulo": "Agrupando por várias colunas",
+   "conceito": "Agrupar por mais de uma coluna cria um grupo para cada combinação de valores.",
+   "exemplo": "SELECT estado, cidade, COUNT(*) AS qtd\nFROM clientes\nGROUP BY estado, cidade;",
+   "resultado": "11 linhas, mostrando as 5 primeiras. Sem ORDER BY, a ordem das linhas pode variar",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Quantos pedidos cada vendedor tem em cada status?",
+     "sql": "SELECT id_vendedor, status, COUNT(*) AS qtd FROM pedidos GROUP BY id_vendedor, status;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Quantos pedidos houve em cada ano e mês?",
+     "sql": "SELECT YEAR(data_pedido) AS ano, MONTH(data_pedido) AS mes, COUNT(*) AS qtd FROM pedidos GROUP BY YEAR(data_pedido), MONTH(data_pedido);"
+    },
+    {
+     "n": 3,
+     "enunciado": "Quantos clientes se cadastraram em cada ano, por estado?",
+     "sql": "SELECT YEAR(data_cadastro) AS ano, estado, COUNT(*) AS qtd FROM clientes GROUP BY YEAR(data_cadastro), estado;"
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "modulo": 4,
+   "titulo": "Filtrando grupos com HAVING",
+   "conceito": "WHERE filtra as linhas antes de agrupar; HAVING filtra os grupos depois. Para filtrar pelo resultado de COUNT , SUM e companhia, use HAVING .",
+   "exemplo": "SELECT estado, COUNT(*) AS qtd\nFROM clientes\nGROUP BY estado\nHAVING COUNT(*) >= 3;",
+   "resultado": "2 linhas. Sem ORDER BY, a ordem das linhas pode variar",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Quais clientes ( id_cliente ) fizeram mais de 2 pedidos?",
+     "sql": "SELECT id_cliente, COUNT(*) AS qtd FROM pedidos GROUP BY id_cliente HAVING COUNT(*) > 2;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Quais pedidos faturaram mais de R$ 5.000?",
+     "sql": "SELECT id_pedido, SUM(quantidade * preco_unitario) AS total FROM itens_pedido GROUP BY id_pedido HAVING SUM(quantidade * preco_unitario) > 5000;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Quais categorias ( id_categoria ) têm preço médio acima de R$ 500?",
+     "sql": "SELECT id_categoria, AVG(preco) AS preco_medio FROM produtos GROUP BY id_categoria HAVING AVG(preco) > 500;"
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "modulo": 4,
+   "titulo": "A ordem de execução do SQL",
+   "conceito": "Você escreve SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY , mas o banco executa FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY . Por isso um apelido criado no SELECT funciona no ORDER BY , mas não no WHERE (nem no HAVING ).",
+   "exemplo": "SELECT id_vendedor, COUNT(*) AS qtd_pedidos\nFROM pedidos\nWHERE status = 'Entregue'\nGROUP BY id_vendedor\nHAVING COUNT(*) >= 5\nORDER BY qtd_pedidos DESC, id_vendedor;",
+   "resultado": "4 linhas",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Considerando só os pedidos de 2025, quantos pedidos cada cliente fez? Ordene do maior para o menor.",
+     "sql": "SELECT id_cliente, COUNT(*) AS qtd_pedidos FROM pedidos WHERE YEAR(data_pedido) = 2025 GROUP BY id_cliente ORDER BY qtd_pedidos DESC;",
+     "empate": true
+    },
+    {
+     "n": 2,
+     "enunciado": "Considerando só os itens com quantidade maior que 1, quais produtos aparecem em 2 ou mais itens?",
+     "sql": "SELECT id_produto, COUNT(*) AS qtd_itens FROM itens_pedido WHERE quantidade > 1 GROUP BY id_produto HAVING COUNT(*) >= 2;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Mostre os 5 pedidos de maior faturamento, apenas entre os que passaram de R$ 1.000.",
+     "sql": "SELECT TOP 5 id_pedido, SUM(quantidade * preco_unitario) AS total FROM itens_pedido GROUP BY id_pedido HAVING SUM(quantidade * preco_unitario) > 1000 ORDER BY total DESC;",
+     "ordered": true
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "modulo": 4,
+   "titulo": "Contando valores únicos: COUNT(DISTINCT)",
+   "conceito": "COUNT(DISTINCT coluna) conta quantos valores diferentes existem na coluna.",
+   "exemplo": "SELECT COUNT(DISTINCT estado) AS estados_atendidos\nFROM clientes;",
+   "resultado": "1 linha",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Quantos clientes diferentes já fizeram pedidos?",
+     "sql": "SELECT COUNT(DISTINCT id_cliente) FROM pedidos;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Quantos produtos diferentes já foram vendidos?",
+     "sql": "SELECT COUNT(DISTINCT id_produto) FROM itens_pedido;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Para cada pedido, quantos produtos diferentes ele tem? Mostre só os que têm 3 ou mais.",
+     "sql": "SELECT id_pedido, COUNT(DISTINCT id_produto) AS produtos_diferentes FROM itens_pedido GROUP BY id_pedido HAVING COUNT(DISTINCT id_produto) >= 3;"
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "modulo": 5,
+   "titulo": "Chaves e o INNER JOIN",
+   "conceito": "As tabelas se conectam por chaves. A chave primária (PK) identifica cada linha, como id_cliente em clientes . A chave estrangeira (FK) aponta para a PK de outra tabela, como id_cliente em pedidos . O INNER JOIN junta as linhas onde as chaves batem e traz só as que têm par dos dois lados.",
+   "exemplo": "SELECT pedidos.id_pedido, pedidos.data_pedido, clientes.nome\nFROM pedidos\nINNER JOIN clientes\n    ON pedidos.id_cliente = clientes.id_cliente;",
+   "resultado": "40 linhas, mostrando as 5 primeiras. Sem ORDER BY, a ordem das linhas pode variar",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Mostre o nome de cada produto ao lado do nome da sua categoria.",
+     "sql": "SELECT p.nome_produto, c.nome_categoria FROM produtos p INNER JOIN categorias c ON p.id_categoria = c.id_categoria;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Mostre cada pedido (id e status) com o nome do vendedor.",
+     "sql": "SELECT p.id_pedido, p.status, v.nome FROM pedidos p INNER JOIN vendedores v ON p.id_vendedor = v.id_vendedor;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Quantas linhas voltaram no desafio 1? Compare com o total de produtos. Algum sumiu? Por quê?",
+     "livre": true,
+     "resposta": "Voltam 23 linhas, e há 24 produtos. O Vale-Presente R$ 100 tem id_categoria NULL: sem par em categorias, o INNER JOIN o descarta."
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "modulo": 5,
+   "titulo": "Apelidos de tabela",
+   "conceito": "Escrever o nome da tabela inteiro cansa. Dê apelidos curtos logo depois do nome ( pedidos p ) e use-os como prefixo. Quando a coluna existe nas duas tabelas (como id_cliente , que está em pedidos e em clientes ), o prefixo é obrigatório: sem ele, o SQL Server acusa Ambiguous column name.",
+   "exemplo": "SELECT p.id_pedido, c.nome, c.cidade\nFROM pedidos p\nINNER JOIN clientes c ON p.id_cliente = c.id_cliente;",
+   "resultado": "40 linhas, mostrando as 5 primeiras. Sem ORDER BY, a ordem das linhas pode variar",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Reescreva o desafio 1 da lição 36 usando apelidos.",
+     "sql": "SELECT p.nome_produto, c.nome_categoria FROM produtos p INNER JOIN categorias c ON p.id_categoria = c.id_categoria;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Mostre id_item , nome do produto e quantidade de cada item vendido.",
+     "sql": "SELECT i.id_item, pr.nome_produto, i.quantidade FROM itens_pedido i INNER JOIN produtos pr ON i.id_produto = pr.id_produto;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Mostre o id do pedido, a data e o nome do vendedor com o apelido de coluna vendedor .",
+     "sql": "SELECT p.id_pedido, p.data_pedido, v.nome AS vendedor FROM pedidos p INNER JOIN vendedores v ON p.id_vendedor = v.id_vendedor;",
+     "nomes": true
+    }
+   ]
+  },
+  {
+   "n": 38,
+   "modulo": 5,
+   "titulo": "JOIN com WHERE",
+   "conceito": "Depois do JOIN , você pode filtrar com WHERE usando colunas de qualquer uma das tabelas da consulta.",
+   "exemplo": "SELECT p.id_pedido, p.data_pedido, c.nome\nFROM pedidos p\nINNER JOIN clientes c ON p.id_cliente = c.id_cliente\nWHERE c.estado = 'PR';",
+   "resultado": "14 linhas, mostrando as 5 primeiras. Sem ORDER BY, a ordem das linhas pode variar",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Liste os produtos da categoria Livros usando o NOME da categoria no filtro (não o id).",
+     "sql": "SELECT p.* FROM produtos p INNER JOIN categorias c ON p.id_categoria = c.id_categoria WHERE c.nome_categoria = 'Livros';"
+    },
+    {
+     "n": 2,
+     "enunciado": "Liste os pedidos cancelados com o nome e o e-mail do cliente.",
+     "sql": "SELECT p.id_pedido, c.nome, c.email FROM pedidos p INNER JOIN clientes c ON p.id_cliente = c.id_cliente WHERE p.status = 'Cancelado';"
+    },
+    {
+     "n": 3,
+     "enunciado": "Liste os itens vendidos de produtos que custam mais de R$ 1.000: id do pedido, nome do produto e quantidade.",
+     "sql": "SELECT i.id_pedido, pr.nome_produto, i.quantidade FROM itens_pedido i INNER JOIN produtos pr ON i.id_produto = pr.id_produto WHERE pr.preco > 1000;"
+    }
+   ]
+  },
+  {
+   "n": 39,
+   "modulo": 5,
+   "titulo": "JOIN com três tabelas",
+   "conceito": "Encadeie quantos JOINs precisar. Cada novo JOIN liga uma tabela nova a alguma que já está na consulta.",
+   "exemplo": "SELECT p.id_pedido,\n       c.nome AS cliente,\n       v.nome AS vendedor\nFROM pedidos p\nINNER JOIN clientes   c ON p.id_cliente = c.id_cliente\nINNER JOIN vendedores v ON p.id_vendedor = v.id_vendedor;",
+   "resultado": "35 linhas, mostrando as 5 primeiras. Sem ORDER BY, a ordem das linhas pode variar",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Para cada item vendido, mostre o id do pedido, a data do pedido e o nome do produto.",
+     "sql": "SELECT i.id_pedido, p.data_pedido, pr.nome_produto FROM itens_pedido i INNER JOIN pedidos p ON i.id_pedido = p.id_pedido INNER JOIN produtos pr ON i.id_produto = pr.id_produto;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Mostre o nome de cada produto vendido, o nome da sua categoria e a quantidade do item.",
+     "sql": "SELECT pr.nome_produto, c.nome_categoria, i.quantidade FROM itens_pedido i INNER JOIN produtos pr ON i.id_produto = pr.id_produto INNER JOIN categorias c ON pr.id_categoria = c.id_categoria;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Em quais pedidos (id e data) o produto Air Fryer 4L foi vendido?",
+     "sql": "SELECT p.id_pedido, p.data_pedido FROM pedidos p INNER JOIN itens_pedido i ON i.id_pedido = p.id_pedido INNER JOIN produtos pr ON i.id_produto = pr.id_produto WHERE pr.nome_produto = 'Air Fryer 4L';"
+    }
+   ]
+  },
+  {
+   "n": 40,
+   "modulo": 5,
+   "titulo": "JOIN com quatro tabelas ou mais",
+   "conceito": "Relatórios reais cruzam várias tabelas. Antes de escrever, desenhe o caminho das chaves: clientes → pedidos → itens_pedido → produtos → categorias .",
+   "exemplo": "SELECT c.nome AS cliente, pr.nome_produto, i.quantidade\nFROM clientes c\nINNER JOIN pedidos      p ON p.id_cliente = c.id_cliente\nINNER JOIN itens_pedido i ON i.id_pedido = p.id_pedido\nINNER JOIN produtos     pr ON pr.id_produto = i.id_produto;",
+   "resultado": "103 linhas, mostrando as 5 primeiras. Sem ORDER BY, a ordem das linhas pode variar",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Liste, sem repetir, os nomes dos clientes que compraram o produto Air Fryer 4L.",
+     "sql": "SELECT DISTINCT c.nome FROM clientes c INNER JOIN pedidos p ON p.id_cliente = c.id_cliente INNER JOIN itens_pedido i ON i.id_pedido = p.id_pedido INNER JOIN produtos pr ON pr.id_produto = i.id_produto WHERE pr.nome_produto = 'Air Fryer 4L';"
+    },
+    {
+     "n": 2,
+     "enunciado": "Mostre cliente, produto e nome da categoria de tudo o que foi vendido para clientes de Curitiba.",
+     "sql": "SELECT c.nome AS cliente, pr.nome_produto, cat.nome_categoria FROM clientes c INNER JOIN pedidos p ON p.id_cliente = c.id_cliente INNER JOIN itens_pedido i ON i.id_pedido = p.id_pedido INNER JOIN produtos pr ON pr.id_produto = i.id_produto INNER JOIN categorias cat ON cat.id_categoria = pr.id_categoria WHERE c.cidade = 'Curitiba';"
+    },
+    {
+     "n": 3,
+     "enunciado": "Mostre cliente, vendedor e produto dos itens de pedidos entregues. Os pedidos feitos pelo site (sem vendedor) aparecem? Por quê?",
+     "sql": "SELECT c.nome AS cliente, v.nome AS vendedor, pr.nome_produto FROM clientes c INNER JOIN pedidos p ON p.id_cliente = c.id_cliente INNER JOIN vendedores v ON v.id_vendedor = p.id_vendedor INNER JOIN itens_pedido i ON i.id_pedido = p.id_pedido INNER JOIN produtos pr ON pr.id_produto = i.id_produto WHERE p.status = 'Entregue';",
+     "resposta": "Não aparecem. O INNER JOIN com vendedores descarta os pedidos com id_vendedor NULL (vendas pelo site)."
+    }
+   ]
+  },
+  {
+   "n": 41,
+   "modulo": 5,
+   "titulo": "JOIN + GROUP BY: análises de verdade",
+   "conceito": "Aqui o SQL vira análise: você junta as tabelas para ter os nomes e agrupa para resumir.",
+   "exemplo": "SELECT c.nome, COUNT(*) AS qtd_pedidos\nFROM clientes c\nINNER JOIN pedidos p ON p.id_cliente = c.id_cliente\nGROUP BY c.nome\nORDER BY qtd_pedidos DESC, c.nome;",
+   "resultado": "17 linhas, mostrando as 5 primeiras",
+   "notas": [
+    {
+     "tipo": "DICA",
+     "texto": "Empates no ORDER BY saem em qualquer ordem, por isso o exemplo desempata pelo nome. Com TOP , quem empata com o último colocado pode ficar de fora: TOP 5 WITH TIES traz todos os empatados."
+    }
+   ],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Qual o faturamento total de cada categoria (pelo nome), do maior para o menor?",
+     "sql": "SELECT cat.nome_categoria, SUM(i.quantidade * i.preco_unitario) AS faturamento FROM categorias cat INNER JOIN produtos pr ON pr.id_categoria = cat.id_categoria INNER JOIN itens_pedido i ON i.id_produto = pr.id_produto GROUP BY cat.nome_categoria ORDER BY faturamento DESC;",
+     "ordered": true
+    },
+    {
+     "n": 2,
+     "enunciado": "Quantos pedidos cada vendedor (pelo nome) fez?",
+     "sql": "SELECT v.nome, COUNT(*) AS qtd_pedidos FROM vendedores v INNER JOIN pedidos p ON p.id_vendedor = v.id_vendedor GROUP BY v.nome;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Quais são os 5 produtos mais vendidos em unidades (nome e total de unidades)? Confira se há empate no 5º lugar.",
+     "sql": "SELECT TOP 5 pr.nome_produto, SUM(i.quantidade) AS total_unidades FROM produtos pr INNER JOIN itens_pedido i ON i.id_produto = pr.id_produto GROUP BY pr.nome_produto ORDER BY total_unidades DESC;",
+     "empate": true
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "modulo": 5,
+   "titulo": "LEFT JOIN",
+   "conceito": "LEFT JOIN traz todas as linhas da tabela da esquerda (a do FROM ), mesmo sem par na tabela da direita. Quando não há par, as colunas da direita vêm NULL.",
+   "exemplo": "SELECT c.nome, p.id_pedido\nFROM clientes c\nLEFT JOIN pedidos p ON p.id_cliente = c.id_cliente;",
+   "resultado": "43 linhas, mostrando as 5 primeiras. Sem ORDER BY, a ordem das linhas pode variar",
+   "notas": [
+    {
+     "tipo": "DICA",
+     "texto": "No desafio 3, se aparecer o aviso Null value is eliminated by an aggregate or other SET operation, fique tranquilo: não é erro, só avisa que o SUM ignorou os NULLs."
+    }
+   ],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Liste todos os produtos com o nome da categoria, inclusive o que não tem categoria.",
+     "sql": "SELECT p.nome_produto, c.nome_categoria FROM produtos p LEFT JOIN categorias c ON p.id_categoria = c.id_categoria;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Liste todos os vendedores e os ids dos pedidos que fizeram, incluindo quem não vendeu nada.",
+     "sql": "SELECT v.nome, p.id_pedido FROM vendedores v LEFT JOIN pedidos p ON p.id_vendedor = v.id_vendedor;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Liste todos os produtos e o total de unidades vendidas; os nunca vendidos devem aparecer com 0.",
+     "sql": "SELECT pr.nome_produto, COALESCE(SUM(i.quantidade), 0) AS unidades_vendidas FROM produtos pr LEFT JOIN itens_pedido i ON i.id_produto = pr.id_produto GROUP BY pr.nome_produto;"
+    }
+   ]
+  },
+  {
+   "n": 43,
+   "modulo": 5,
+   "titulo": "Encontrando o que falta (anti-join)",
+   "conceito": "Combinando LEFT JOIN com WHERE ... IS NULL , você encontra o que não tem correspondência: clientes que nunca compraram, produtos que nunca venderam, e por aí vai.",
+   "exemplo": "SELECT c.nome\nFROM clientes c\nLEFT JOIN pedidos p ON p.id_cliente = c.id_cliente\nWHERE p.id_pedido IS NULL;",
+   "resultado": "3 linhas. Sem ORDER BY, a ordem das linhas pode variar",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Quais produtos nunca foram vendidos?",
+     "sql": "SELECT pr.nome_produto FROM produtos pr LEFT JOIN itens_pedido i ON i.id_produto = pr.id_produto WHERE i.id_item IS NULL;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Quais vendedores nunca fizeram um pedido?",
+     "sql": "SELECT v.nome FROM vendedores v LEFT JOIN pedidos p ON p.id_vendedor = v.id_vendedor WHERE p.id_pedido IS NULL;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Existe algum pedido sem nenhum item? Qual?",
+     "sql": "SELECT p.id_pedido FROM pedidos p LEFT JOIN itens_pedido i ON i.id_pedido = p.id_pedido WHERE i.id_item IS NULL;"
+    }
+   ]
+  },
+  {
+   "n": 44,
+   "modulo": 5,
+   "titulo": "RIGHT JOIN",
+   "conceito": "RIGHT JOIN é o espelho do LEFT : mantém todas as linhas da tabela da direita. Todo RIGHT JOIN pode ser reescrito como LEFT JOIN invertendo a ordem das tabelas, por isso o LEFT é bem mais comum no dia a dia.",
+   "exemplo": "SELECT p.nome_produto, c.nome_categoria\nFROM produtos p\nRIGHT JOIN categorias c ON p.id_categoria = c.id_categoria;",
+   "resultado": "24 linhas, mostrando as 5 primeiras. Sem ORDER BY, a ordem das linhas pode variar",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Rode o exemplo. Qual categoria aparece sem nenhum produto?",
+     "livre": true,
+     "resposta": "Brinquedos: aparece com nome_produto NULL, porque nenhum produto pertence a ela."
+    },
+    {
+     "n": 2,
+     "enunciado": "Usando RIGHT JOIN, liste todos os clientes e seus pedidos (pedidos à esquerda, clientes à direita).",
+     "sql": "SELECT c.nome, p.id_pedido FROM pedidos p RIGHT JOIN clientes c ON p.id_cliente = c.id_cliente;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Reescreva o desafio 2 com LEFT JOIN e confirme que volta o mesmo número de linhas.",
+     "sql": "SELECT c.nome, p.id_pedido FROM clientes c LEFT JOIN pedidos p ON p.id_cliente = c.id_cliente;",
+     "resposta": "Voltam as mesmas 43 linhas nas duas versões: todo RIGHT JOIN vira LEFT JOIN invertendo a ordem das tabelas."
+    }
+   ]
+  },
+  {
+   "n": 45,
+   "modulo": 5,
+   "titulo": "FULL OUTER JOIN",
+   "conceito": "FULL OUTER JOIN traz tudo dos dois lados: as linhas que casam, as que só existem na esquerda e as que só existem na direita. É ótimo para auditar dados e achar \"órfãos\".",
+   "exemplo": "SELECT p.nome_produto, c.nome_categoria\nFROM produtos p\nFULL OUTER JOIN categorias c ON p.id_categoria = c.id_categoria;",
+   "resultado": "25 linhas, mostrando as 5 primeiras. Sem ORDER BY, a ordem das linhas pode variar",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Rode o exemplo e identifique o produto sem categoria e a categoria sem produto.",
+     "livre": true,
+     "resposta": "Produto sem categoria: Vale-Presente R$ 100. Categoria sem produto: Brinquedos."
+    },
+    {
+     "n": 2,
+     "enunciado": "Modifique o exemplo para mostrar SOMENTE as linhas órfãs, dos dois lados.",
+     "sql": "SELECT p.nome_produto, c.nome_categoria FROM produtos p FULL OUTER JOIN categorias c ON p.id_categoria = c.id_categoria WHERE p.id_produto IS NULL OR c.id_categoria IS NULL;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Faça um FULL OUTER JOIN entre vendedores e pedidos e conte quantas linhas são de vendedor sem pedido e quantas são de pedido sem vendedor.",
+     "livre": true,
+     "resposta": "1 linha de vendedor sem pedido (André Rezende) e 5 linhas de pedido sem vendedor (pedidos 9, 28, 29, 30 e 31)."
+    }
+   ]
+  },
+  {
+   "n": 46,
+   "modulo": 5,
+   "titulo": "Filtro no ON x filtro no WHERE",
+   "conceito": "Num LEFT JOIN , o lugar do filtro sobre a tabela da direita muda tudo. No WHERE , ele elimina as linhas com NULL e o LEFT vira, na prática, um INNER . No ON , ele só limita o que é \"casado\" e mantém todas as linhas da esquerda.",
+   "exemplo": "-- Todos os clientes, com seus pedidos CANCELADOS (se houver)\nSELECT c.nome, p.id_pedido, p.status\nFROM clientes c\nLEFT JOIN pedidos p\n    ON p.id_cliente = c.id_cliente\n   AND p.status = 'Cancelado';",
+   "resultado": "21 linhas, mostrando as 5 primeiras. Sem ORDER BY, a ordem das linhas pode variar",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Mova o filtro de status do exemplo para um WHERE. Quantas linhas voltam em cada versão? Por quê?",
+     "livre": true,
+     "resposta": "Com o filtro no ON voltam 21 linhas (todos os clientes, e os cancelados aparecem onde existem). Com o filtro no WHERE voltam 5 linhas: o WHERE elimina as linhas com NULL e o LEFT JOIN vira, na prática, um INNER JOIN."
+    },
+    {
+     "n": 2,
+     "enunciado": "Liste todos os vendedores e quantos pedidos ENTREGUES cada um tem, inclusive quem tem zero.",
+     "sql": "SELECT v.nome, COUNT(p.id_pedido) AS entregues FROM vendedores v LEFT JOIN pedidos p ON p.id_vendedor = v.id_vendedor AND p.status = 'Entregue' GROUP BY v.nome;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Liste todas as categorias e quantos produtos COM ESTOQUE cada uma tem, inclusive as que têm zero.",
+     "sql": "SELECT c.nome_categoria, COUNT(pr.id_produto) AS produtos_com_estoque FROM categorias c LEFT JOIN produtos pr ON pr.id_categoria = c.id_categoria AND pr.estoque > 0 GROUP BY c.nome_categoria;"
+    }
+   ]
+  },
+  {
+   "n": 47,
+   "modulo": 5,
+   "titulo": "SELF JOIN: a tabela com ela mesma",
+   "conceito": "Uma tabela pode se juntar com ela mesma. Em vendedores , a coluna id_gerente aponta para outro vendedor. Use dois apelidos diferentes, como se fossem duas tabelas.",
+   "exemplo": "SELECT v.nome AS vendedor, g.nome AS gerente\nFROM vendedores v\nINNER JOIN vendedores g ON v.id_gerente = g.id_vendedor;",
+   "resultado": "5 linhas. Sem ORDER BY, a ordem das linhas pode variar",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Altere o exemplo para mostrar também a Roberta, que não tem gerente.",
+     "sql": "SELECT v.nome AS vendedor, g.nome AS gerente FROM vendedores v LEFT JOIN vendedores g ON v.id_gerente = g.id_vendedor;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Quantas pessoas cada gestor lidera? Mostre o nome do gestor e a quantidade.",
+     "sql": "SELECT g.nome AS gestor, COUNT(*) AS lideradas FROM vendedores v INNER JOIN vendedores g ON v.id_gerente = g.id_vendedor GROUP BY g.nome;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Liste os pares de clientes que moram na mesma cidade, sem repetir o par e sem comparar o cliente com ele mesmo.",
+     "sql": "SELECT a.nome AS cliente_a, b.nome AS cliente_b, a.cidade FROM clientes a INNER JOIN clientes b ON a.cidade = b.cidade AND a.id_cliente < b.id_cliente;"
+    }
+   ]
+  },
+  {
+   "n": 48,
+   "modulo": 5,
+   "titulo": "JOIN por faixa de valores",
+   "conceito": "A condição do ON não precisa ser só de igualdade. Com BETWEEN (ou >= e < ) você liga um valor a uma faixa, o que é muito útil para classificações guardadas em uma tabela.",
+   "exemplo": "SELECT p.nome_produto, p.preco, f.nome_faixa\nFROM produtos p\nINNER JOIN faixas_preco f\n    ON p.preco BETWEEN f.preco_min AND f.preco_max;",
+   "resultado": "24 linhas, mostrando as 5 primeiras. Sem ORDER BY, a ordem das linhas pode variar",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Quantos produtos existem em cada faixa de preço?",
+     "sql": "SELECT f.nome_faixa, COUNT(*) AS qtd_produtos FROM produtos p INNER JOIN faixas_preco f ON p.preco BETWEEN f.preco_min AND f.preco_max GROUP BY f.nome_faixa;"
+    },
+    {
+     "n": 2,
+     "enunciado": "Para cada item vendido, mostre o nome do produto, o preço unitário e a faixa de preço.",
+     "sql": "SELECT pr.nome_produto, i.preco_unitario, f.nome_faixa FROM itens_pedido i INNER JOIN produtos pr ON pr.id_produto = i.id_produto INNER JOIN faixas_preco f ON i.preco_unitario BETWEEN f.preco_min AND f.preco_max;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Qual o faturamento total de cada faixa de preço? Ordene pelo id_faixa .",
+     "sql": "SELECT f.id_faixa, f.nome_faixa, SUM(i.quantidade * i.preco_unitario) AS faturamento FROM itens_pedido i INNER JOIN faixas_preco f ON i.preco_unitario BETWEEN f.preco_min AND f.preco_max GROUP BY f.id_faixa, f.nome_faixa ORDER BY f.id_faixa;",
+     "ordered": true
+    }
+   ]
+  },
+  {
+   "n": 49,
+   "modulo": 5,
+   "titulo": "CROSS JOIN: todas as combinações",
+   "conceito": "CROSS JOIN combina cada linha de uma tabela com todas as linhas da outra (6 linhas × 4 linhas = 24 linhas). Use com cuidado, mas ele é perfeito para montar grades de combinações, inclusive as que não têm dados.",
+   "exemplo": "SELECT c.nome_categoria, f.nome_faixa\nFROM categorias c\nCROSS JOIN faixas_preco f;",
+   "resultado": "24 linhas, mostrando as 5 primeiras. Sem ORDER BY, a ordem das linhas pode variar",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Quantas linhas um CROSS JOIN entre vendedores e categorias deve gerar? Calcule antes e confira rodando.",
+     "livre": true,
+     "resposta": "6 vendedores × 6 categorias = 36 linhas."
+    },
+    {
+     "n": 2,
+     "enunciado": "Monte uma grade com todos os vendedores × todos os status de pedido. Dica: dá para fazer CROSS JOIN com uma consulta entre parênteses: (SELECT DISTINCT status FROM pedidos) s .",
+     "sql": "SELECT v.nome, s.status FROM vendedores v CROSS JOIN (SELECT DISTINCT status FROM pedidos) s;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Usando a grade do desafio 2, mostre quantos pedidos cada vendedor tem em cada status, incluindo as combinações com zero.",
+     "sql": "SELECT v.nome, s.status, COUNT(p.id_pedido) AS qtd FROM vendedores v CROSS JOIN (SELECT DISTINCT status FROM pedidos) s LEFT JOIN pedidos p ON p.id_vendedor = v.id_vendedor AND p.status = s.status GROUP BY v.nome, s.status;"
+    }
+   ]
+  },
+  {
+   "n": 50,
+   "modulo": 5,
+   "titulo": "Desafio final: o relatório completo",
+   "conceito": "Hora de usar tudo: INNER JOIN , LEFT JOIN , agregações, CASE e filtros. Pense primeiro em como o resultado final deve ficar e só depois no caminho entre as tabelas.",
+   "exemplo": "SELECT c.estado,\n       SUM(i.quantidade * i.preco_unitario) AS faturamento\nFROM clientes c\nINNER JOIN pedidos      p ON p.id_cliente = c.id_cliente\nINNER JOIN itens_pedido i ON i.id_pedido = p.id_pedido\nWHERE p.status = 'Entregue'\nGROUP BY c.estado\nORDER BY faturamento DESC;",
+   "resultado": "9 linhas, mostrando as 5 primeiras",
+   "notas": [],
+   "desafios": [
+    {
+     "n": 1,
+     "enunciado": "Ranking de vendedores: nome, quantidade de pedidos entregues e faturamento desses pedidos, incluindo quem não vendeu (com 0). Ordene pelo faturamento.",
+     "sql": "SELECT v.nome, COUNT(DISTINCT p.id_pedido) AS pedidos_entregues, COALESCE(SUM(i.quantidade * i.preco_unitario), 0) AS faturamento FROM vendedores v LEFT JOIN pedidos p ON p.id_vendedor = v.id_vendedor AND p.status = 'Entregue' LEFT JOIN itens_pedido i ON i.id_pedido = p.id_pedido GROUP BY v.nome ORDER BY faturamento DESC;",
+     "ordered": true
+    },
+    {
+     "n": 2,
+     "enunciado": "Para cada cliente: nome, cidade, número de pedidos entregues, total gasto neles e um perfil: VIP (acima de R$ 10.000), Recorrente (2 ou mais pedidos) ou Novo (o resto, inclusive quem nunca comprou).",
+     "sql": "SELECT c.nome, c.cidade, COUNT(DISTINCT p.id_pedido) AS pedidos_entregues, COALESCE(SUM(i.quantidade * i.preco_unitario), 0) AS total_gasto, CASE WHEN COALESCE(SUM(i.quantidade * i.preco_unitario), 0) > 10000 THEN 'VIP' WHEN COUNT(DISTINCT p.id_pedido) >= 2 THEN 'Recorrente' ELSE 'Novo' END AS perfil FROM clientes c LEFT JOIN pedidos p ON p.id_cliente = c.id_cliente AND p.status = 'Entregue' LEFT JOIN itens_pedido i ON i.id_pedido = p.id_pedido GROUP BY c.nome, c.cidade;"
+    },
+    {
+     "n": 3,
+     "enunciado": "Faturamento de cada categoria em 2025 e em 2026 (uma coluna para cada ano), só de pedidos entregues, mostrando também a categoria sem vendas.",
+     "sql": "SELECT cat.nome_categoria, SUM(CASE WHEN YEAR(p.data_pedido) = 2025 THEN i.quantidade * i.preco_unitario ELSE 0 END) AS fat_2025, SUM(CASE WHEN YEAR(p.data_pedido) = 2026 THEN i.quantidade * i.preco_unitario ELSE 0 END) AS fat_2026 FROM categorias cat LEFT JOIN produtos pr ON pr.id_categoria = cat.id_categoria LEFT JOIN itens_pedido i ON i.id_produto = pr.id_produto LEFT JOIN pedidos p ON p.id_pedido = i.id_pedido AND p.status = 'Entregue' GROUP BY cat.nome_categoria;"
+    }
+   ]
+  }
+ ]
+}
