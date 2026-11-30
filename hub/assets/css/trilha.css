@@ -1,0 +1,55 @@
+/* =====================================================================
+   Trilha de SQL (50 lições). Reaproveita csv.css, sql.css e os tokens do hub.css; sem cores novas.
+   ===================================================================== */
+.tr-tool{gap:20px}
+.tr-top{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px}
+.tr-top h2{font-size:18px;font-weight:700;margin:0}
+.tr-progress{width:100%;height:14px;accent-color:var(--plum);border-radius:999px}
+.tr-top .sql-actions{align-items:center}
+.tr-confirm{display:flex;flex-direction:column;gap:10px;margin:0;padding:14px 16px;border:1px solid var(--line-strong);border-radius:var(--r-md);background:var(--surface-2)}
+.tr-confirm p{margin:0}
+.tr-confirm .sql-actions{gap:10px}
+
+.tr-schema summary{cursor:pointer;font-weight:600;min-height:var(--tap);display:flex;align-items:center}
+.tr-schema summary:focus-visible,.sql-ex-hint summary:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+.tr-schema dl{margin:8px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;font-size:14px}
+.tr-schema dt{font:600 14px var(--f-mono);overflow-wrap:anywhere}
+.tr-schema dd{margin:0;font-family:var(--f-mono);color:var(--ink-2);overflow-wrap:anywhere}
+
+.tr-mod{display:flex;flex-direction:column;gap:10px}
+.tr-mod h2{font-size:clamp(20px,2.4vw,26px);font-weight:700}
+.tr-mod p{margin:0;color:var(--ink-2)}
+.tr-lessons{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+.tr-lessons a{display:flex;justify-content:space-between;gap:10px;align-items:baseline;min-height:var(--tap);padding:10px 14px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--ink);text-decoration:none}
+.tr-lessons a:hover{border-color:var(--plum)}
+.tr-lessons a:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+.tr-lessons .tr-st{font:600 13px var(--f-mono);color:var(--ink-2);white-space:nowrap}
+.tr-lessons .is-done a{border-color:var(--ok);border-width:2px}
+.tr-lessons .is-done .tr-st{color:var(--ink)}
+:root[data-theme="dark"] .tr-lessons a:focus-visible,:root[data-theme="dark"] .tr-schema summary:focus-visible,:root[data-theme="dark"] .sql-ex-hint summary:focus-visible{outline-color:var(--focus-dark)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tr-lessons a:focus-visible,:root:not([data-theme="light"]) .tr-schema summary:focus-visible,:root:not([data-theme="light"]) .sql-ex-hint summary:focus-visible{outline-color:var(--focus-dark)}}
+
+.tr-lesson{display:flex;flex-direction:column;gap:18px;min-width:0}
+.tr-lesson h2{font-size:clamp(22px,2.8vw,30px);font-weight:700}
+.tr-lesson h2:focus{outline:none}
+.tr-kicker{margin:0;font:600 13px var(--f-mono);color:var(--ink-2)}
+.tr-lnav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tr-lnav .btn{min-height:var(--tap)}
+.tr-lesson h3{font-size:18px;font-weight:700;margin:0}
+.tr-lesson p{margin:0;overflow-wrap:anywhere}
+.tr-box{display:flex;flex-direction:column;gap:10px;min-width:0}
+.tr-res{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tr-res .csv-scroll{max-height:50vh}
+.tr-fb{margin:0}
+.tr-fb strong{display:block;margin-bottom:2px}
+.tr-fb p{margin:0}
+.tr-ans{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface-2)}
+.tr-ans h4{font-size:15px;font-weight:700;margin:0 0 6px}
+.tr-ans pre{margin:0 0 8px;padding:12px 14px;overflow:auto;max-width:100%;font:400 14px/1.55 var(--f-mono);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-md)}
+.tr-ans pre:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+.tr-ans p{margin:0}
+.tr-nostore{margin:0}
+@media (max-width:640px){
+  .tr-lnav .btn{flex:1 1 100%}
+  .tr-schema dl{grid-template-columns:1fr}
+}
