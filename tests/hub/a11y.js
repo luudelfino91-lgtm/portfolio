@@ -125,7 +125,7 @@ function contrastProbe() {
     const an = await pg.evaluate(() => document.getAnimations().filter(a => a.playState === 'running' && a.effect.getTiming().iterations === Infinity).length); L.rec('A11-12 reduced-motion: sem animacao infinita rodando', an === 0, 'animacoes infinitas=' + an); await c.close(); }
   // estrutura: 2 cartoes, nav igual entre paginas (HUB-45), headings, landmarks
   { const c = await L.ctx(br, {}); const pg = await c.newPage(); await pg.goto(url('hub/'));
-    const cards = await pg.evaluate(() => [...document.querySelectorAll('.hub-card a')].map(a => a.getAttribute('href'))); L.rec('HUB-02 exatamente 3 cartoes ativos na home (csv, sql e python; Fase 4/T-402 ativou o de Python)', cards.join() === 'ferramentas/csv/,ferramentas/sql/,ferramentas/python/', JSON.stringify(cards));
+    const cards = await pg.evaluate(() => [...document.querySelectorAll('.hub-card a')].map(a => a.getAttribute('href'))); L.rec('HUB-02 exatamente 4 cartoes ativos na home (csv, sql, python e a Trilha de SQL)', cards.join() === 'ferramentas/csv/,ferramentas/sql/,ferramentas/python/,ferramentas/sql/licoes/', JSON.stringify(cards));
     for (const p of ['hub/', 'hub/ferramentas/']) { await pg.goto(url(p)); const cd = await pg.evaluate(() => [...document.querySelectorAll('.hub-card')].map(c => ({ href: c.querySelector('a').getAttribute('href'), chip: !!c.querySelector('.chip') })));
       const csv = cd.find(x => /csv\/$/.test(x.href)), sql = cd.find(x => /sql\/$/.test(x.href));
       await pg.click('.hub-card a[href$="csv/"]'); await pg.waitForLoadState('load'); const opensCsv = await pg.evaluate(() => !!document.getElementById('csvTool'));

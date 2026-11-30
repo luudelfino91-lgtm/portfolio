@@ -18,3 +18,8 @@
 ## Pendente
 - Etapa 8: rodar os 143 gabaritos num SQL Server real e comparar (`docs/tools/validar_sqlserver.sql` + `comparar_sqlserver.py`).
 - Cartão da Trilha na lista de ferramentas (hoje só há link na página do SQL; os testes esperam 3 cartões ativos).
+
+## Registro de mudanças (2026-11-30)
+- Adicionado: Trilha de SQL (50 lições, 150 desafios, verificação, dicas, solução com confirmação, progresso no navegador) e camada T-SQL no Worker; cartão "Trilha de SQL" na home e em Ferramentas; link na página do SQL playground.
+- Alterado: página de privacidade lista a chave `ld-trilha-sql-v1`.
+- Observação: o `CHANGELOG.md` da raiz não foi alterado porque o teste REG-01 só permite mudanças em `docs/`, `hub/`, `tests/` e `.claude/` (o changelog é do portfólio).

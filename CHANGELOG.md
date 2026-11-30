@@ -1,14 +1,5 @@
 # Changelog
 
-## [Não lançado] — 2026-11-30
-### Adicionado
-- Trilha de SQL no Hub (`hub/ferramentas/sql/licoes/`): 50 lições de T-SQL com 150 desafios sobre a base LojaSQL, verificação automática, dicas, solução com confirmação e barra de progresso. O progresso fica só no navegador (`ld-trilha-sql-v1`) e pode ser zerado na própria página. Só em português.
-- Camada de compatibilidade T-SQL no Worker do SQL (TOP, `+` com texto, CAST, média de inteiros, DATEDIFF, erros no estilo SQL Server).
-### Alterado
-- Página de privacidade do Hub: lista a nova chave de progresso.
-### Pendente
-- Validar os 143 gabaritos num SQL Server de verdade e comparar com o resultado do navegador.
-
 ## [Não lançado] — 2026-11-25
 ### Alterado
 - Hero compacto: o cartão de apresentação e os quatro números cabem na primeira tela. O cargo passa a "BI Analyst & IA" e o selo circular do PL-300 sai do cartão.
