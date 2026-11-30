@@ -526,7 +526,7 @@ for n in sorted(os.listdir('/data')):
     const crumb = await pg.evaluate(() => [...document.querySelectorAll('.crumb li')].map(l => l.textContent.trim()));
     await pg.goto(`${SITE}/hub/`); const cards = await pg.evaluate(() => [...document.querySelectorAll('.hub-card a')].map(a => a.getAttribute('href')));
     await pg.click('.hub-card a[href$="python/"]'); await pg.waitForLoadState('load'); const opens = await pg.evaluate(() => !!document.getElementById('pyEditor'));
-    L.rec('PY-17 home: cartao de Python ativo e abre a ferramenta; navegacao e migalhas da pagina corretas; skip link e h1 unico', cards.join() === 'ferramentas/csv/,ferramentas/sql/,ferramentas/python/' && opens && crumb.join() === 'Home,Tools,Python playground' && /Tools\|\/hub\/ferramentas\/$/.test(nav[0]) && (await pg.evaluate(() => document.querySelectorAll('h1').length)) === 1 && log.pageerrors.length === 0, JSON.stringify({ cards, nav, crumb }));
+    L.rec('PY-17 home: cartao de Python ativo e abre a ferramenta; navegacao e migalhas da pagina corretas; skip link e h1 unico', cards.join() === 'ferramentas/csv/,ferramentas/sql/,ferramentas/python/,ferramentas/sql/licoes/' && opens && crumb.join() === 'Home,Tools,Python playground' && /Tools\|\/hub\/ferramentas\/$/.test(nav[0]) && (await pg.evaluate(() => document.querySelectorAll('h1').length)) === 1 && log.pageerrors.length === 0, JSON.stringify({ cards, nav, crumb }));
     await c.close();
   }
   await finish();

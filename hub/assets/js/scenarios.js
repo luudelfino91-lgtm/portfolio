@@ -28,11 +28,15 @@
   LIST.forEach(function (s) { BY[s.slug] = s; });
   var DEFAULT = 'loja-exemplo';
   var api = { list: LIST, bySlug: BY, defaultSlug: DEFAULT, has: function (slug) { return Object.prototype.hasOwnProperty.call(BY, slug); } };
+  // Base da Trilha de SQL (50 licoes): SO o SQL playground a usa (nao e um dos 5 cenarios: sem CSV, sem Python, fora de LIST).
+  // Compartilha nomes de tabela com Vendas/Atendimento; carregar uma base substitui as tabelas das outras.
+  api.trilha = { slug: 'lojasql', sql: 'lojasql.sql', tables: ['categorias', 'produtos', 'clientes', 'vendedores', 'pedidos', 'itens_pedido', 'faixas_preco'] };
   // Todas as tabelas de todos os cenarios, em ordem de DROP segura: filhos antes dos pais dentro de cada cenario;
   // um nome repetido (clientes existe em Vendas e em Atendimento) vale na ULTIMA posicao, depois de todos os filhos.
   api.allTablesDropOrder = function () {
     var all = [];
     LIST.forEach(function (s) { s.tables.slice().reverse().forEach(function (n) { all.push(n); }); });
+    api.trilha.tables.slice().reverse().forEach(function (n) { all.push(n); });
     return all.filter(function (n, i) { return all.lastIndexOf(n) === i; });
   };
   root.HubScenarios = api;

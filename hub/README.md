@@ -15,7 +15,7 @@ Classes: `.wrap .nav .nav-in .brand .mark .links .nav-actions .icon-btn .menu-bt
 
 ## Convenções
 - `aria-current`: `"page"` = página atual; `"true"` = ancestral da página atual (ex.: "Ferramentas" em `ferramentas/csv/` e `ferramentas/sql/`).
-- Armazenamento: a Fase 2 não cria chaves `hub-*` em `localStorage`; só `ld-lang` e `ld-theme`.
+- Armazenamento: só `ld-lang`, `ld-theme` e, a partir da Trilha de SQL, `ld-trilha-sql-v1` (`{v:1, done:['1.1',...]}`; criada só quando o aluno conclui um desafio; apagada por "Zerar progresso"). Nenhuma outra chave `hub-*`.
 - `Hub.t` e `Hub.onLang` são API futura, ainda sem uso na Fase 2; mantidas de propósito.
 - `i18n.js` e `nav.js` carregam no `<head>` com `defer` (nesta ordem), para o texto já sair traduzido na primeira pintura.
 
@@ -25,3 +25,9 @@ Classes: `.wrap .nav .nav-in .brand .mark .links .nav-actions .icon-btn .menu-bt
 - O SVG é gerado por `docs/tools/gen_pix_qr.py` (Python, só para gerar o arquivo; nenhuma biblioteca de QR vai ao navegador). `--check` confirma que o SVG do repositório é o que o script gera.
 - Ponto de entrada: um único link de texto "Apoie/Support" no rodapé de todas as páginas do Hub. Nunca no cabeçalho, cartão, pop-up ou contador.
 - Ao mudar um texto: HTML (EN) e as duas entradas em `i18n.js` (chaves `hub.pix.*`, `hub.priv.s6.*`).
+
+## Trilha de SQL (50 lições, T-SQL)
+- Página: `ferramentas/sql/licoes/` (+ `assets/js/trilha.js`, `assets/css/trilha.css`). Só português; conteúdo vem de `assets/data/trilha-sql.json` (ver `assets/data/README.md`). Link a partir da página do SQL playground (não é um cartão novo na lista de ferramentas).
+- Base: `assets/data/lojasql.sql` (gerada por `docs/tools/gen_lojasql.py` a partir de `lojasql-sqlserver.sql`), fora dos 5 cenários (`HubScenarios.trilha`).
+- Motor: o mesmo Worker do playground, com `tsql:true` (`assets/js/tsql-compat.js` traduz T-SQL para SQLite e reproduz erros e conversões do SQL Server; limites em `docs/status/trilha-sql-status.md`).
+- Testes: `tests/hub/tsql.js` (sem navegador) e `tests/hub/trilha.js` (navegador; digita os 143 gabaritos na interface).

@@ -8,15 +8,16 @@
      feito pelo proprio sql.js), XHR nem WebSocket.
    - Cancelar/Parar/tempo limite = o sql.js (pagina) chama worker.terminate();
      o banco em memória e perdido e recriado.
-   Entradas: {type:'run', id, sql, limit, cellBudget}
-             | {type:'sample', id, slug, sql}   (slug = um dos 5 cenarios; sql = texto do .sql do cenario, buscado pela pagina)
-             | {type:'verify', id, sample, ref, user, ordered}      (exercicios guiados, T-307; ver sqVerify)
+   Entradas: {type:'run', id, sql, limit, cellBudget, tsql?}   (tsql:true = Trilha de SQL: o texto e T-SQL e passa por HubTsql.translate)
+             | {type:'sample', id, slug, sql}   (slug = um dos 5 cenarios ou 'lojasql' (HubScenarios.trilha); sql = texto do .sql, buscado pela pagina)
+             | {type:'verify', id, sample, ref, user, ordered, names?, cmpCols?, tsql?}      (exercicios guiados, T-307; ver sqVerify; names:false = so posicao e valor; cmpCols = indices das unicas colunas comparadas)
    Saidas:   {type:'ready', version} | {type:'initerror', detail}
              | {type:'result', id, ...} | {type:'sample', id, slug, tables, replaced, counts, rows, schema} | {type:'verified', id, ok, code, vars}
              | {type:'error', id, ...}
    ===================================================================== */
 'use strict';
 importScripts('scenarios.js');                   // define HubScenarios (lista fixa dos 5 cenarios; relativo a este arquivo)
+importScripts('tsql-compat.js');                 // define HubTsql (traducao T-SQL -> SQLite, so usada quando a mensagem traz tsql:true)
 importScripts('../vendor/sqljs/sql-wasm.js');    // define initSqlJs
 
 // Erros nao tratados dentro do Worker (ex.: abort do WebAssembly) já são reportados por mensagem
@@ -58,7 +59,15 @@ function sqCell(v, stats) {
   return String(v);
 }
 
+// Trilha de SQL: registra as funcoes do SQL Server uma vez por banco; traduz o T-SQL do aluno (erros de traducao = erro de SQL)
+function tsqlPrepare(db) { if (!db.__tsql) { HubTsql.register(db); db.__tsql = true; } }
+function tsqlTranslate(db, sql) { tsqlPrepare(db); return HubTsql.translate(String(sql), db); }
+
 function sqRun(m) {
+  if (m.tsql) {
+    try { m = Object.assign({}, m, { sql: tsqlTranslate(sqDb, m.sql) }); }
+    catch (e) { if (e && e.tsql) return { type: 'error', id: m.id, code: 'sql', message: String(e.message), statement: 1, schema: sqSafeSchema() }; throw e; }
+  }
   var t0 = performance.now();
   var it = null, stmt = null, idx = 0, last = null, mod = 0, stats = { cut: 0 };
   try {
@@ -104,8 +113,9 @@ function sqSafeSchema() { try { return sqSchema(); } catch (e) { return []; } }
 // Carregar um cenario SUBSTITUI as tabelas de TODOS os cenarios que estiverem no banco (varios cenarios compartilham o nome
 // "clientes"; so um cenario fica carregado por vez). Tabelas criadas pelo usuario com outros nomes sao mantidas.
 function sqSample(m) {
-  if (typeof m.slug !== 'string' || !HubScenarios.has(m.slug)) throw new Error('unknown scenario');
-  var names = HubScenarios.bySlug[m.slug].tables;
+  var isTrilha = m.slug === HubScenarios.trilha.slug;
+  if (typeof m.slug !== 'string' || !(isTrilha || HubScenarios.has(m.slug))) throw new Error('unknown scenario');
+  var names = (isTrilha ? HubScenarios.trilha : HubScenarios.bySlug[m.slug]).tables;
   var existing = sqSchema().map(function (t) { return t.name; });
   var all = HubScenarios.allTablesDropOrder();
   var replaced = all.filter(function (n) { return existing.indexOf(n) !== -1; });
@@ -180,9 +190,9 @@ function vfCellCmp(a, b) {      // -1/0/1; numeros com a tolerancia da regra
 function vfRowCmp(x, y) { for (var i = 0; i < x.length; i++) { var c = vfCellCmp(x[i], y[i]); if (c) return c; } return 0; }
 
 // devolve {ok:true} ou {ok:false, code, vars}; codes: cols, names, rows, value, order, set
-function vfCompare(got, want, ordered) {
+function vfCompare(got, want, ordered, names) {
   if (got.columns.length !== want.columns.length) return { ok: false, code: 'cols', vars: { got: got.columns.length, want: want.columns.length } };
-  for (var i = 0; i < want.columns.length; i++) {
+  for (var i = 0; names !== false && i < want.columns.length; i++) {   // names:false (Trilha) = compara so posicao e valor
     if (String(got.columns[i]).toLowerCase() !== String(want.columns[i]).toLowerCase()) return { ok: false, code: 'names', vars: { pos: i + 1, got: got.columns[i] } };
   }
   if (got.capped || got.rows.length !== want.rows.length) return { ok: false, code: 'rows', vars: { got: got.capped ? VF_MAX_ROWS + '+' : got.rows.length, want: want.rows.length } };
@@ -210,11 +220,17 @@ function sqVerify(m) {
   try {
     db = new sqSQL.Database();
     db.run(String(m.sample));
-    var ref = vfRunLast(db, String(m.ref));
+    var refSql = String(m.ref), userSql = String(m.user);
+    if (m.tsql) {
+      refSql = tsqlTranslate(db, refSql);
+      try { userSql = tsqlTranslate(db, userSql); }
+      catch (e) { if (e && e.tsql) return { type: 'verified', id: m.id, ok: false, code: 'sql', vars: { message: String(e.message), statement: 1 } }; throw e; }
+    }
+    var ref = vfRunLast(db, refSql);
     if (!ref.set) return { type: 'verified', id: m.id, ok: false, code: 'internal', vars: {} };
     want = ref.set;
     var res;
-    try { res = vfRunLast(db, String(m.user)); }
+    try { res = vfRunLast(db, userSql); }
     catch (e) {
       if (sqIsFatal(e)) throw e;
       return { type: 'verified', id: m.id, ok: false, code: 'sql', vars: { message: String(e && e.message || e), statement: (e.vfStatement || 0) + 1 } };
@@ -222,7 +238,12 @@ function sqVerify(m) {
     if (res.statements === 0) return { type: 'verified', id: m.id, ok: false, code: 'empty', vars: {} };
     if (!res.set) return { type: 'verified', id: m.id, ok: false, code: 'noresult', vars: {} };
     got = res.set;
-    var v = vfCompare(got, want, !!m.ordered);
+    if (Array.isArray(m.cmpCols) && m.cmpCols.length) {   // Trilha: compara so estas colunas (por posicao), ex.: empate na fronteira do TOP
+      var pick = function (set) { return { columns: m.cmpCols.map(function (c) { return set.columns[c]; }), rows: set.rows.map(function (r) { return m.cmpCols.map(function (c) { return r[c]; }); }), capped: set.capped }; };
+      if (m.cmpCols.some(function (c) { return c >= got.columns.length || c >= want.columns.length; })) return { type: 'verified', id: m.id, ok: false, code: 'cols', vars: { got: got.columns.length, want: want.columns.length } };
+      got = pick(got); want = pick(want);
+    }
+    var v = vfCompare(got, want, !!m.ordered, m.names);
     return { type: 'verified', id: m.id, ok: v.ok, code: v.ok ? 'pass' : v.code, vars: v.vars || {} };
   } finally {
     if (db) { try { db.close(); } catch (e3) {} }

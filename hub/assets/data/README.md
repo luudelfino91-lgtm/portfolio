@@ -251,3 +251,23 @@ Total: 32 arquivos, 251244 bytes
 ## exercicios.md
 
 Regra de comparação (colunas, tipos, ordem), mensagens de falha, isolamento da verificação e os 5 exercícios guiados do SQL playground (T-307). O oráculo independente dos resultados esperados é `docs/testing/fixtures/compute_exercises_expected.py` (sqlite3 do Python, cálculo em Python puro sobre `loja-exemplo.sql`); os testes estão em `tests/hub/exercises.js`. Se o `loja-exemplo.sql` for regerado, confira as linhas esperadas (4/9/5/9/10) no oráculo e em `exercicios.md`.
+
+## trilha-sql.json
+
+Conteúdo da **Trilha de SQL** (50 lições, 5 módulos, 150 desafios), em português, sobre a base **LojaSQL** (7 tabelas; script em SQL Server, que o Worker adapta ao motor). Origem: material "50 Lições de SQL" do próprio Lucas. Ainda sem página que o use (etapas 3 a 7 do plano).
+
+| Campo | Significado |
+|---|---|
+| `modulos[]` | `n`, `titulo`, `descricao`, `licoes` (números) |
+| `licoes[]` | `n`, `modulo`, `titulo`, `conceito`, `exemplo` (T-SQL), `resultado` (legenda do PDF), `notas[]` (`DICA`/`ATENÇÃO`), `desafios[]` |
+| `desafios[]` | `n`, `enunciado`, `sql` (gabarito T-SQL), `resposta` (texto mostrado depois), e as marcas abaixo |
+| `ordered` | a ordem das linhas conta (só onde não há empate na chave) |
+| `nomes` | os nomes das colunas contam (o enunciado manda dar apelido); senão a comparação é por posição e valor |
+| `empate` | o enunciado pede ordem, mas há empate na chave: a ordem não é cobrada |
+| `cmpCols` | só estas colunas (índices base 0) são comparadas, por posição; usado quando há empate na fronteira do `TOP` (41.3) |
+| `hoje` | usa `GETDATE()`: gabarito e aluno rodam no mesmo instante |
+| `livre` | sem correção automática (pergunta de conclusão); o aluno confere com `resposta` |
+
+Contagem: 143 desafios com `sql` e 7 `livre` (1.3, 36.3, 44.1, 45.1, 45.3, 46.1, 49.1). Não edite o JSON à mão: o gabarito fica em `docs/testing/fixtures/trilha_sql_gabarito.py` e o gerador em `docs/tools/gen_trilha_sql.py` (`python3 docs/tools/gen_trilha_sql.py saida.json texto_do_pdf.txt`, com o texto extraído por `pdftotext -layout`).
+
+**Pendente (não verificado):** nenhum gabarito foi executado ainda. Falta rodar os 143 no motor com a camada de compatibilidade, conferir empates e ordens, e validar os resultados no SQL Server real.
