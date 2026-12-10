@@ -2,6 +2,7 @@
 
 ## [Não lançado] — 2026-11-25
 ### Alterado
+- Projeto PharmaVantage vira o case **Pharma Vantage**: novo relatório publicado, que abre com as oito queixas da diretoria e as respostas e segue com 4 páginas de acompanhamento. Textos em português e inglês, capa nova e link para o repositório.
 - Hero compacto: o cartão de apresentação e os quatro números cabem na primeira tela. O cargo passa a "BI Analyst & IA" e o selo circular do PL-300 sai do cartão.
 - Textos menores no título, no resumo, nos números, nos títulos de seção e no manifesto, para dar foco às informações. O resumo do hero e as descrições para compartilhamento passam a citar IA.
 - Quinto número no topo: custo de IA por mil proposições classificadas (projeto Radar).

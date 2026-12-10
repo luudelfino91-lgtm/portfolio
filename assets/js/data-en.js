@@ -73,15 +73,16 @@ const EN = {
         resultado:"A picture that ties retention to money: the 18.42% global churn sits well above the 12% target and appears next to the revenue lost, with cuts by channel, age and coverage showing where cancellations concentrate."}
     },
     "pharmavantage": {
-      domain:"Pharmaceutical", file:"Descriptive view · 6 pages",
-      lede:"Commercial analysis of a pharmaceutical company. The first page is the descriptive view: what happened, as a snapshot of the business.",
-      side:"R$ 2.31 M in net revenue, R$ 671.86 k in profit and a 29.0% margin between 2014 and 2019, with a volume × margin quadrant that separates profit-anchor products from those that just take up shelf space.",
-      kpi:{v:"29.0%", l:"profit margin"}, tags:["Descriptive analysis","Volume × margin quadrant","Payment method"],
+      domain:"Pharmaceutical", file:"Margin and operations case · 5 pages",
+      lede:"A pharmacy's board came with eight complaints about its own business. The report opens with each complaint, the answer as a number and the chart that proves it, followed by the monitoring dashboard.",
+      side:"Across 85,407 sales from 2014 to 2019, 80% of the margin drop came from product mix, not price; the evening shift sells the most per hour (R$ 88.96); the target closed at 97.5%; and 2019 did not fall: January to September was the best pace in the series.",
+      kpi:{v:"80%", l:"of the margin drop comes from mix"}, tags:["Storytelling","Margin and mix","Monitoring","PBIR"],
+      gallery:["The case: the board's eight complaints, each with the answer, the number and the chart, on a single screen"],
       case:{
-        pergunta:"What happened in the business: how much was sold, at what margin, in which shift, through which payment method and with which products?",
-        dados:["Sales from 2014 to 2019 by product, therapeutic group, shift and payment method.","85,407 transactions and an average ticket of R$ 27.09."],
-        tecnicas:["Five KPIs at the top: net revenue, profit, average ticket, margin and items sold.","Month-by-month comparison with the same period last year (L.Y.).","Revenue by therapeutic group and by shift (morning, afternoon and evening).","Payment method table: PIX (Brazil's instant payment system) leads with R$ 707 k.","Top products classified into quadrants: Profit Anchor (e.g. Novalgina and Paracetamol + Caffeine, with 34% and 37% margin) and Shelf Filler."],
-        resultado:"A page that answers the manager's question in seconds and points to the products that sustain the margin."}
+        pergunta:"What sustains profit, when does the target slip, are discounts eroding margin and was the pharmacy closing down in 2019?",
+        dados:["85,407 sales from 02/01/2014 to 08/10/2019, with product, therapeutic group, shift, payment method and supplier.","Monthly revenue and quantity targets over 69 months.","Every number recalculated directly in the database before going into the report."],
+        tecnicas:["An opening page on one 16:9 screen: eight complaints, eight answers with a number and a chart.","A margin bridge in DAX: of the 0.61 pp lost from 2014 to 2019, 0.49 pp is mix and 0.12 pp is price and cost.","Revenue per open hour, which corrects for the evening shift (4 hours against 5).","Revenue per operating day, showing that 2019 stopped recording, not selling (R$ 1,195.97 per day, Jan to Sep).","Titles and colours driven by DAX measures: the title states the conclusion and only what answers the question is highlighted.","Pages generated from code in PBIR, with the brand palette validated for colour blindness."],
+        resultado:"The board opens the report and reads the answer to all eight complaints on one screen; the other four pages become the monthly monitoring."}
     },
     "vela-people-analytics": {
       title:"VELA · Retention Diagnostic", domain:"People · People Analytics", file:"Retention intelligence · 3 pages",
