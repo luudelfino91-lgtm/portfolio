@@ -1,5 +1,9 @@
 # Changelog
 
+## [Não lançado] — 2026-12-14
+### Alterado
+- Case Seguradora Xperiun vira **Égide Seguros · Churn e Retenção** (v2 do case vencedor do Data Challenge): relatório novo publicado, textos em português e inglês com os achados da v2 (risco de cancelar perto de 2% ao mês, vigência de 24 meses como maior alavanca, renovação não registrada na base), capturas novas e aviso de rascunho desligado.
+
 ## [Não lançado] — 2026-11-25
 ### Alterado
 - Projeto PharmaVantage vira o case **Pharma Vantage**: novo relatório publicado, que abre com as oito queixas da diretoria e as respostas e segue com 4 páginas de acompanhamento. Textos em português e inglês, capa nova e link para o repositório.
