@@ -119,13 +119,21 @@ p{margin:0}
 .stat span{display:block;font-size:12.5px;color:var(--ink-3);margin-top:6px;line-height:1.35}
 @media (min-width:901px){.id-card .portrait{max-width:min(250px,34vh);margin-inline:auto}}
 @media (min-width:901px){.hero{padding-block:clamp(20px,4vh,44px) 0}.stats{margin-top:clamp(14px,2.5vh,28px)}}
-@media (min-width:901px) and (min-height:560px){.stats{margin-bottom:max(0px,calc(100svh - 590px))}}
-@media (max-width:900px){.hero{grid-template-columns:1fr;gap:36px;padding-block:28px 20px}.id-card{max-width:340px}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(5){grid-column:1/-1;border-left:0}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (min-width:901px) and (min-height:560px){.stats{margin-bottom:clamp(0px,calc(100svh - 740px),40px)}}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:22px;padding-block:20px 16px}
+  .id-card{max-width:none;display:flex;align-items:center;gap:16px;padding:14px 16px;border-radius:20px}
+  .id-card .portrait{flex:0 0 88px;width:88px}
+  .id-meta{flex:1;margin-top:0;align-items:center}
+  .id-meta strong{font-size:17px}
+  .cert{width:76px;margin-bottom:0}
+  .hero .lede{font-size:14.5px;margin-top:12px}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(5){grid-column:1/-1;border-left:0}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
 
 /* =========================================================
    SEÇÕES
    ========================================================= */
-section.block{padding-block:96px 0}
+section.block{padding-block:88px 0}
+#projetos{padding-top:52px}
+@media (max-width:700px){section.block{padding-block:56px 0}#projetos{padding-top:32px}.sec-head{margin-bottom:24px}}
 .sec-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;margin-bottom:36px}
 .sec-head h2{font-size:clamp(26px,3.2vw,38px);font-weight:700;margin-top:16px}
 .sec-head p{color:var(--ink-2);max-width:60ch;margin-top:12px;font-size:15.5px}

@@ -109,7 +109,6 @@
     tag(".sec-head",0); tag(".stats .stat",4); tag(".recog figure",2); tag(".r-facts li",3);
     tag(".bento .tile",4); tag(".journey-intro",0); tag(".timeline li",8); tag(".contact",0); tag(".work-bar",0);
     $$("#workGrid .w-card").forEach(function(c,i){ c.style.setProperty("--d",i%3); });
-    $$(".sec-head h2,.journey-intro h2,.contact h2").forEach(words);
     $$(".fx:not(.in),.fx-words:not(.in)").forEach(function(el){ io?io.observe(el):el.classList.add("in"); });
   }
 
@@ -118,6 +117,10 @@
      ================================================================= */
   var man=$("#manifesto"), mtxt=man&&man.querySelector(".m-txt"), chars=[];
   function buildManifesto(){
+    /* modo claro/limpo: o texto do manifesto fica visível de uma vez, sem pintura por rolagem */
+    return;
+  }
+  function buildManifestoAnimado(){
     if(!man) return;
     var spans=man.querySelectorAll(".m-src [data-i]"), html="";
     Array.prototype.forEach.call(spans,function(sp,si){
@@ -202,7 +205,7 @@
      ================================================================= */
   var intro=$("#intro");
   function done(){
-    try{ sessionStorage.setItem("ld-intro","1"); }catch(e){}
+    try{ localStorage.setItem("ld-intro","1"); }catch(e){}
     root.classList.remove("intro-on"); root.classList.add("lit");
     if(intro) intro.hidden=true;
     if(lenis) lenis.start();
@@ -223,7 +226,7 @@
     function reveal(){
       var r=lamp.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height*(160/300);
       intro.style.setProperty("--cx",cx+"px"); intro.style.setProperty("--cy",cy+"px");
-      var max=Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy))+4, t0=null, dur=950;
+      var max=Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy))+4, t0=null, dur=600;
       function step(ts){ if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/dur), e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
         intro.style.setProperty("--r",(max*e)+"px"); if(k<1) raf=requestAnimationFrame(step); }
       raf=requestAnimationFrame(step);
@@ -242,11 +245,11 @@
     function go(){
       if(state!=="wait") return; state="run";
       intro.classList.add("go");
-      sfxSweep(.15,1.05);
-      at(1400,function(){ intro.classList.add("pull"); sfxClick(.06); });
-      at(1660,function(){ intro.classList.add("on"); sfxIgnite(0); });
-      at(2450,reveal);
-      at(3500,function(){ finish(false); });
+      sfxSweep(.1,.7);
+      at(820,function(){ intro.classList.add("pull"); sfxClick(.06); });
+      at(1000,function(){ intro.classList.add("on"); sfxIgnite(0); });
+      at(1500,reveal);
+      at(2150,function(){ finish(false); });
     }
     /* sem som liberado, o botão vira "Ativar som": o toque dele libera o áudio no navegador */
     $("#introSnd").addEventListener("click",function(e){ e.stopPropagation();
@@ -262,7 +265,7 @@
       if(e.key==="Enter"||e.key===" "){ e.preventDefault(); if(state==="wait") go(); else finish(true); }
     });
     /* começa sozinha; o som só toca se o navegador permitir (ou depois que a pessoa tocar no botão de som) */
-    at(450,go);
+    at(220,go);
   }
 
   /* =================================================================

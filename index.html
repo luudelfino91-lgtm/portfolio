@@ -12,14 +12,14 @@
 <meta property="og:site_name" content="Lucas Delfino · Portfólio">
 <meta property="og:url" content="https://luudelfino91-lgtm.github.io/portfolio/">
 <meta property="og:title" content="Lucas Delfino · Business Intelligence Analyst">
-<meta property="og:description" content="Ten years chasing debts. Now I chase answers in the data. Power BI, SQL, Python and AI projects.">
+<meta property="og:description" content="Ten years inside a credit operation. Now I build the data it decides with. Power BI, SQL, Python and AI projects.">
 <meta property="og:image" content="https://luudelfino91-lgtm.github.io/portfolio/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Lucas Delfino, Business Intelligence Analyst: Power BI, SQL, Python and Databricks">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lucas Delfino · Business Intelligence Analyst">
-<meta name="twitter:description" content="Ten years chasing debts. Now I chase answers in the data.">
+<meta name="twitter:description" content="Ten years inside a credit operation. Now I build the data it decides with.">
 <meta name="twitter:image" content="https://luudelfino91-lgtm.github.io/portfolio/assets/img/og-image.jpg">
 <meta name="theme-color" content="#191328">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -27,13 +27,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/css/styles.css?v=20261125e">
-<link rel="stylesheet" href="assets/vendor/lenis/lenis.css">
 <link rel="stylesheet" href="assets/css/luz.css?v=20261125e">
-<script>/* abertura: uma vez por sessão; ?intro=1 força; movimento reduzido pula */
+<script>/* modo claro por padrão; abertura uma vez por visitante; ?intro=1 força; movimento reduzido pula */
 document.documentElement.classList.add("js");
-(function(){var f=/[?&]intro=1/.test(location.search),v=null;try{v=sessionStorage.getItem("ld-intro")}catch(e){}
+(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("ld-theme")}catch(e){}
+r.dataset.theme=(t==="dark"||t==="light")?t:"light";
+var f=/[?&]intro=1/.test(location.search),v=null;try{v=localStorage.getItem("ld-intro")}catch(e){}
 var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(f||(!v&&!rm&&location.hash.indexOf("#/")!==0))document.documentElement.classList.add("intro-on");})();</script>
+if(f||(!v&&!rm&&location.hash.indexOf("#/")!==0))r.classList.add("intro-on");})();</script>
 <style>html:not(.intro-on) #intro{display:none}</style>
 </head>
 <body>
@@ -62,8 +63,8 @@ if(f||(!v&&!rm&&location.hash.indexOf("#/")!==0))document.documentElement.classL
         <span>Lucas Delfino<small data-i="b.small">data · credit · collections</small></span>
       </a>
       <nav class="links" id="links" aria-label="Main" data-ia="aria-label:a.main">
+        <a href="#projetos" data-nav="projetos"><span data-i="n.proj">Portfolio</span></a>
         <a href="#produtos" data-nav="produtos"><span data-i="n.prod">Products</span></a>
-        <a href="#projetos" data-nav="projetos"><span data-i="n.proj">Projects</span></a>
         <a href="#trajetoria" data-nav="trajetoria"><span data-i="n.jour">Journey</span></a>
         <a href="certificacoes.html"><span data-i="n.cert">Certifications</span></a>
         <a href="#contato" data-nav="contato"><span data-i="n.cont">Contact</span></a>
@@ -87,7 +88,7 @@ if(f||(!v&&!rm&&location.hash.indexOf("#/")!==0))document.documentElement.classL
       <div class="reveal">
         <span class="status"><i class="dot"></i><span data-i="h.status">Open to roles in Ireland and remote · Based in São Paulo, Brazil</span></span><br><br>
         <span class="eyebrow">Business Intelligence &amp; AI</span>
-        <h1><span data-i="h.h1">Ten years chasing debts. Now, <span class="grad">I chase answers in the data.</span></span></h1>
+        <h1><span data-i="h.h1">Ten years inside a credit operation. Now, <span class="grad">the data it decides with.</span></span></h1>
         <p class="lede"><span data-i="h.lede">I'm Lucas Delfino. I started negotiating on the front line of Credit &amp; Collections and now build dashboards, data models, automations and AI pipelines in Power BI, SQL and Python.</span></p>
         <div class="ctas">
           <a class="btn btn-dark" href="#projetos"><span data-i="h.cta1">View projects </span><span class="arrow">↓</span></a>
@@ -112,25 +113,6 @@ if(f||(!v&&!rm&&location.hash.indexOf("#/")!==0))document.documentElement.classL
       <div class="stat"><b><span data-i="s.5b">US$ 0.13</span></b><span><span data-i="s.5">AI cost per 1,000 proposals classified (Radar project)</span></span></div>
     </div>
 
-    <!-- ================= MANIFESTO (rolagem presa) ================= -->
-    <section class="manifesto" id="manifesto" aria-label="Manifesto">
-      <div class="m-stick">
-        <span class="eyebrow"><span data-i="m.eb">Why it works</span></span>
-        <p class="m-src"><span data-i="m.1">I went through every seat in the operation before reaching BI.</span> <span data-i="m.2">That is why my indicators start from the question of the person on the front line, not from the visuals.</span></p>
-        <p class="m-txt" aria-hidden="true"></p>
-      </div>
-    </section>
-
-    <!-- ================= PRODUTOS ================= -->
-    <section class="block" id="produtos">
-      <div class="sec-head"><div>
-        <span class="eyebrow"><span data-i="pr.eb">Products</span></span>
-        <h2><span data-i="pr.h2">Ideas that <span class="grad">left the drawing board</span></span></h2>
-        <p><span data-i="pr.p">Beyond reports, I build tools that other people use on their own. Open them, try them and see how they were made.</span></p>
-      </div></div>
-      <div class="products" id="prodGrid"></div>
-    </section>
-
     <!-- ================= PROJETOS ================= -->
     <section class="block" id="projetos">
       <div class="sec-head">
@@ -145,6 +127,16 @@ if(f||(!v&&!rm&&location.hash.indexOf("#/")!==0))document.documentElement.classL
         <span class="work-hint" id="workHint"></span>
       </div>
       <div class="work-grid" id="workGrid"></div>
+    </section>
+
+    <!-- ================= PRODUTOS ================= -->
+    <section class="block" id="produtos">
+      <div class="sec-head"><div>
+        <span class="eyebrow"><span data-i="pr.eb">Products</span></span>
+        <h2><span data-i="pr.h2">Ideas that <span class="grad">left the drawing board</span></span></h2>
+        <p><span data-i="pr.p">Beyond reports, I build tools that other people use on their own. Open them, try them and see how they were made.</span></p>
+      </div></div>
+      <div class="products" id="prodGrid"></div>
     </section>
 
     <!-- ================= RECONHECIMENTO ================= -->
@@ -173,6 +165,15 @@ if(f||(!v&&!rm&&location.hash.indexOf("#/")!==0))document.documentElement.classL
       </div>
     </section>
 
+
+    <!-- ================= MANIFESTO ================= -->
+    <section class="manifesto" id="manifesto" aria-label="Manifesto">
+      <div class="m-stick">
+        <span class="eyebrow"><span data-i="m.eb">Why it works</span></span>
+        <p class="m-src"><span data-i="m.1">I went through every seat in the operation before reaching BI.</span> <span data-i="m.2">That is why my indicators start from the question of the person on the front line, not from the visuals.</span></p>
+        <p class="m-txt" aria-hidden="true"></p>
+      </div>
+    </section>
     <!-- ================= TRAJETÓRIA ================= -->
     <section class="block" id="trajetoria">
       <div class="journey">
@@ -253,7 +254,7 @@ if(f||(!v&&!rm&&location.hash.indexOf("#/")!==0))document.documentElement.classL
   <nav class="rail" id="rail" aria-label="Sections" data-ia="aria-label:a.rail"></nav>
   <footer>
     <span>© 2026 Lucas Delfino · Business Intelligence</span>
-    <span><a href="#projetos"><span data-i="f.1">Projects</span></a> · <a href="certificacoes.html"><span data-i="f.2">Certifications</span></a> · <a href="hub/"><span data-i="f.h">Community Hub</span></a> · <a href="https://app.xperiun.com/in/lucasdelfino" target="_blank" rel="noopener">Portfólio Xperiun ↗</a> · <a href="#top"><span data-i="f.3">Back to top ↑</span></a></span>
+    <span><a href="#projetos"><span data-i="f.1">Portfolio</span></a> · <a href="certificacoes.html"><span data-i="f.2">Certifications</span></a> · <a href="hub/"><span data-i="f.h">Community Hub</span></a> · <a href="https://app.xperiun.com/in/lucasdelfino" target="_blank" rel="noopener">Portfólio Xperiun ↗</a> · <a href="#top"><span data-i="f.3">Back to top ↑</span></a></span>
   </footer>
 </div>
 
@@ -264,7 +265,6 @@ if(f||(!v&&!rm&&location.hash.indexOf("#/")!==0))document.documentElement.classL
 <script src="assets/js/i18n.js?v=20261125e"></script>
 <script src="assets/js/whatsapp.js?v=20261125e"></script>
 <script src="assets/js/app.js?v=20261215a"></script>
-<script src="assets/vendor/lenis/lenis.min.js"></script>
 <script src="assets/js/luz.js?v=20261125e"></script>
 </body>
 </html>

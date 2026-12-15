@@ -1,5 +1,18 @@
 # Changelog
 
+## [Não lançado] — 2026-12-15 (modo claro e portfólio em primeiro)
+### Alterado
+- **O portfólio abre a página.** "Relatórios que nasceram de perguntas de negócio" passa a vir logo depois dos números, antes de "Ideias que saíram do papel". O item do menu e do rodapé vira **Portfólio**.
+- **Ordem dos cases por peso para quem recruta:** Rotinas manuais que viraram Python, Égide Seguros, People Analytics RH, Radar Legislativo, Panorama Consórcios, Pharma Vantage, Agent Performance Report, Assistente de Cobrança e, por último, os três exercícios de base pública (Lets Cola, Olist Store, Xperiun Metalúrgica).
+- **Título principal:** "Dez anos na operação de crédito. Hoje, os dados que ela usa para decidir." (antes "Dez anos cobrando dívidas. Hoje, cobro respostas dos dados."), também nas prévias de compartilhamento e no README.
+- **Modo claro é o padrão**, definido antes da primeira pintura da tela. O botão da lâmpada continua alternando claro e escuro e a escolha fica salva.
+- **Abertura mais leve:** cerca de 2,1 s em vez de 4 s, e agora lembrada por visitante (quem volta entra direto). `?intro=1` força a abertura.
+- **Vão entre o topo e o portfólio:** a faixa de números deixa de ser esticada até o fim da tela (eram até 360 px vazios em telas altas); o título do portfólio aparece já na primeira tela.
+- **Manifesto** deixa de ser uma seção presa de 165 vh com texto letra a letra e vira uma faixa curta antes da Trajetória, com o texto legível de uma vez.
+- **Celular:** cartão de apresentação na horizontal (foto de 88 px ao lado do nome e do selo), hero mais justo e menos espaço entre seções. A página cai de ~15.800 px para ~15.200 px.
+### Removido
+- Desfoque de página inteira na abertura, desfoque nas entradas de cada bloco e nos títulos palavra a palavra, e a rolagem suave (Lenis) — eram a causa do travamento. A rolagem volta a ser a nativa do navegador.
+
 ## [Não lançado] — 2026-12-15
 ### Alterado
 - Case VELA vira **People Analytics RH · Turnover e Custos**: relatório novo publicado, textos em português e inglês com os números da base sem duplicatas, quatro capturas novas, link para o repositório e aviso de rascunho desligado. O case descreve o problema, as decisões e o que ainda falta, e passa ao endereço `#/case/people-analytics-rh` (o antigo, `vela-people-analytics`, leva ao novo).
