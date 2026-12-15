@@ -2,7 +2,7 @@
 
 ## v1.1 — Conteúdo
 - [x] Links públicos do Power BI dos 7 relatórios
-- [x] Capas reais: Lets Cola (4 páginas), Seguradora, PharmaVantage, VELA e Metalúrgica
+- [x] Capas reais: Lets Cola (4 páginas), Seguradora, PharmaVantage, People Analytics RH e Metalúrgica
 - [ ] Capas reais: Panorama Consórcios e Olist Store (hoje com prévia ilustrativa)
 - [ ] Trocar a capa da Metalúrgica (Seguradora feita em 14/12/2026 com o case Égide) por uma página de dashboard
 - [ ] Completar textos e cases de Olist e Metalúrgica
