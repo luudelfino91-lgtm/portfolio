@@ -86,15 +86,16 @@ const EN = {
         resultado:"The board opens the report and reads the answer to all eight complaints on one screen; the other four pages become the monthly monitoring."}
     },
     "vela-people-analytics": {
-      title:"VELA · Retention Diagnostic", domain:"People · People Analytics", file:"Retention intelligence · 3 pages",
-      lede:"Strategic diagnosis of talent retention: how much the company loses to turnover and where the risk sits.",
-      side:"Across 14,999 employees, the real turnover rate is 23.8%, with 3,539 people at risk of leaving and R$ 259 M in projected replacement losses. The retention what-if shows an ROI of 1.52x.",
-      kpi:{v:"23.8%", l:"real turnover"}, tags:["People Analytics","What-if","Attrition risk"],
+      title:"HR People Analytics · Turnover and Costs", domain:"People · People Analytics", file:"Turnover and retention case · 8 pages",
+      lede:"The board of a fictional company, Meitheal, wants to know who is leaving, why, what it costs and where to start. The report answers one question per page and ends in a plan with the return of each action.",
+      side:"Turnover in 2025 was 16.0%, and 54% of the leavers in the base were high performers. Half of the exits come from the extremes of workload and 98% happen between the 3rd and 6th year of tenure. Replacing these people would cost R$ 121.9 M, and easing overload would return R$ 2.17 per R$ 1 in the base scenario. Costs, dates and returns are simulated.",
+      kpi:{v:"R$ 2.17", l:"back per R$ 1 from easing overload (estimate)"}, tags:["People Analytics","Turnover","Replacement cost","PBIR"],
+      gallery:["The case: 16.0% turnover, 54% of exits from high performers, R$ 121.9 M in replacement costs and 160 active employees at risk","Why people leave: monthly hours × projects, satisfaction level, tenure, workload and salary band","Cost: replacement by department and exit profile, by month, and the effect of changing the assumption","Plan: return per R$ 1 invested, investment × savings and net result of three actions, by scenario"],
       case:{
-        pergunta:"Where does the company lose the most people, how much does replacement cost and is it worth investing in retention?",
-        dados:["A current snapshot of 14,999 employees, with department and tenure.","Probability of leaving per employee, with a 50% cut-off for the risk list."],
-        tecnicas:["KPIs for turnover, employees at risk (3,539), projected loss, critical risk among high performers (1,890) and retention ROI.","Turnover and replacement cost by department.","Employees by risk band and by risk quadrant.","Department and tenure filters, and what-if assumptions for the ROI."],
-        resultado:"A prioritised intervention list: whose departure weighs most, where, and at what cost."}
+        pergunta:"Who is leaving, why, what does replacement cost and which action pays off first?",
+        dados:["Public, synthetic HR data (HR_comma_sep): 11,991 people after removing 3,008 duplicate rows, which lowers the exit rate from 23.8% to 16.6%.","Simulated layer: salaries, costs, dates, exit type and 4,112 hires in 2024 and 2025, which passed 6 of 6 realism criteria.","The footer of each page says what is simulated there, and the Method page gives the detail."],
+        tecnicas:["Eight pages with menu and filters on the left: The case, Size, Who leaves, Why they leave, Cost, Who to act on, Plan and Method.","91 DAX measures in their own table, in folders that follow the narrative, with page titles that change with the filters.","Three exit profiles: disengaged (46%), in demand in the market (28%) and burned out (27%).","Risk score in Python with an out-of-sample AUC of 0.98. The high figure comes from the synthetic data, so the score guides conversations and does not predict next year.","A plan with three actions and three scenarios: ease overload (R$ 2.17 per R$ 1), re-engage the underused (R$ 1.51) and a career track for high performers (R$ 0.43, which does not pay off).","Power BI project generated from code in PBIR and TMDL, with the main values checked in Python."],
+        resultado:"The board leaves with the actions in order: ease overload first, re-engage the underused next, and skip a broad career programme, which loses money in the base scenario. And with 160 active people to talk to first, 56 of them at critical level."}
     },
     "olist-store": {
       domain:"E-commerce", file:"E-commerce Analytics · Summary",
