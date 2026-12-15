@@ -222,7 +222,11 @@ function renderCase(slug){
 }
 
 /* ============================ ROTAS & UI ============================ */
+/* endereços antigos de cases continuam funcionando */
+const SLUG_OLD={"vela-people-analytics":"people-analytics-rh"};
 function route(){
+  const old=location.hash.match(/^#\/case\/([\w-]+)/);
+  if(old && SLUG_OLD[old[1]]) history.replaceState(null,"","#/case/"+SLUG_OLD[old[1]]);
   const m=location.hash.match(/^#\/case\/([\w-]+)/);
   if(m && renderCase(m[1])){ $("#home").hidden=true; $("#case").hidden=false; window.scrollTo({top:0,behavior:"instant"}); }
   else{

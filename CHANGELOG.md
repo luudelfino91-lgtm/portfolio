@@ -2,7 +2,7 @@
 
 ## [Não lançado] — 2026-12-15
 ### Alterado
-- Case VELA vira **People Analytics RH · Turnover e Custos**: relatório novo publicado, textos em português e inglês com os números da base sem duplicatas, quatro capturas novas, link para o repositório e aviso de rascunho desligado.
+- Case VELA vira **People Analytics RH · Turnover e Custos**: relatório novo publicado, textos em português e inglês com os números da base sem duplicatas, quatro capturas novas, link para o repositório e aviso de rascunho desligado. O case descreve o problema, as decisões e o que ainda falta, e passa ao endereço `#/case/people-analytics-rh` (o antigo, `vela-people-analytics`, leva ao novo).
 
 ## [Não lançado] — 2026-12-14
 ### Alterado

@@ -20,7 +20,7 @@ const { execSync } = require('child_process');
     await c.close();
   }
   // rota de case
-  const slugs = ['panorama-consorcios','agent-performance-report','lets-cola','seguradora-xperiun','pharmavantage','vela-people-analytics','olist-store','xperiun-metalurgica','automacao-python'];
+  const slugs = ['panorama-consorcios','agent-performance-report','lets-cola','seguradora-xperiun','pharmavantage','people-analytics-rh','olist-store','xperiun-metalurgica','automacao-python'];
   for (const lang of L.LANGS) for (const theme of L.THEMES) {
     const c = await L.ctx(br, { lang, theme }); const pg = await c.newPage(); const log = L.newLog(); L.watch(pg, log);
     const bad = [];

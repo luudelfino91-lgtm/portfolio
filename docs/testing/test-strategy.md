@@ -24,7 +24,7 @@ Objetivo: provar que `index.html`, `certificacoes.html` e `assets/` continuam co
 - Idioma: chave `ld-lang` em `localStorage`; `?lang=pt` força PT; padrão EN; `<html lang>` vira `pt-BR` em PT (`i18n.js` linhas 90-108).
 - Tema: chave `ld-theme`, atributo `data-theme` em `<html>`, botão `#themeBtn` (`app.js` 152-155; `certificacoes.html` linha 642 tem lógica própria).
 - Rota de case: `#/case/<slug>` (regex `^#\/case\/([\w-]+)` em `app.js` linha 131); `#home` e `#case` alternam por `hidden`; filtro de ferramenta em `#toolFilter`.
-- Slugs existentes em `data.js`: `panorama-consorcios`, `agent-performance-report`, `lets-cola`, `seguradora-xperiun`, `pharmavantage`, `vela-people-analytics`, `olist-store`, `xperiun-metalurgica`, `automacao-python`.
+- Slugs existentes em `data.js`: `panorama-consorcios`, `agent-performance-report`, `lets-cola`, `seguradora-xperiun`, `pharmavantage`, `people-analytics-rh`, `olist-store`, `xperiun-metalurgica`, `automacao-python`.
 - Fontes vêm do Google Fonts (`index.html` linhas 26-28). O portfólio, portanto, faz requisições externas por design; **o teste de privacidade do Hub (seção 5) não se aplica ao portfólio**, e a linha de base deve registrar isso para ninguém reportá-lo como regressão.
 
 ### 1.2 Verificação de integridade (rápida, automatizável)
