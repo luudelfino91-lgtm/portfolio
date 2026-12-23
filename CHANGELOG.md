@@ -1,5 +1,10 @@
 # Changelog
 
+## [Não lançado] — 2026-12-23 (capturas dos painéis atualizadas)
+### Alterado
+- **Radar Legislativo:** as três capturas do case (Radar, Evolução e Mapa) estavam na versão antiga do painel, com 291 proposições, 6 de criticidade ALTO e 5 em urgência. O painel publicado hoje mostra 626 proposições de 16/10 a 11/12/2026, 17 ALTO, 20 em urgência e 97 alertas, com abas novas (CEAP, Ficha, Comparar) e outro desenho de tela. Capturas refeitas.
+- **Panorama Consórcio:** a capa do cartão ainda trazia a faixa da ABEFIN e o título "Sete anos, quase o dobro de cotas". O painel agora abre com cabeçalho próprio e "Em sete anos, 75% mais cotas". Capa refeita.
+
 ## [Não lançado] — 2026-12-15 (modo claro e portfólio em primeiro)
 ### Alterado
 - **O portfólio abre a página.** "Relatórios que nasceram de perguntas de negócio" passa a vir logo depois dos números, antes de "Ideias que saíram do papel". O item do menu e do rodapé vira **Portfólio**.
