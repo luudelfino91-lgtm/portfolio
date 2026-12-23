@@ -116,10 +116,14 @@ function productCard(p){
     </article>`;
   }
   if(p.slug!=="community-hub"){ /* o terminal SQL abaixo é só do Community Hub */
+    /* com capa, mostra a tela do app numa moldura de navegador */
+    const host=p.app&&/^https?:/.test(p.app)?p.app.replace(/^https?:\/\//,"").replace(/\/$/,""):"";
+    const shot=p.cover?`<div class="prod-shot"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>${esc(host)}</span></div><img src="${esc(p.cover)}" alt="" loading="lazy" decoding="async"></div></div>`:"";
     return `<article class="prod prod-hub fx" id="p-${p.slug}">
     <span class="kicker">${esc(p.domain)}</span>
     <h3>${esc(p.title)}</h3>
     <p>${esc(p.lede)}</p>
+    ${shot}
     <div class="tagrow">${tags}</div>
     ${acts}
   </article>`;

@@ -1,5 +1,11 @@
 # Changelog
 
+## [Não lançado] — 2026-12-23 (ABC-XYZ + RFV e links de repositório)
+### Adicionado
+- **ABC-XYZ + RFV** entra em "Ideias que saíram do papel": app aberto que aplica curva ABC, regularidade XYZ e RFV a farmácia, cobrança e marketing, com corte de data escolhido pelo usuário. Cartão, case completo (PT e EN) e duas capturas.
+- Cartões de produto sem tratamento próprio passam a mostrar a tela do app numa moldura de navegador, como o PCA-10 Lab.
+- Links de repositório que faltavam: **Radar Legislativo** → `radar-legislativo-bussola-publica`; **Assistente de Cobrança** → `RAG_Cobranca`.
+
 ## [Não lançado] — 2026-12-23 (capturas dos painéis atualizadas)
 ### Alterado
 - **Radar Legislativo:** as três capturas do case (Radar, Evolução e Mapa) estavam na versão antiga do painel, com 291 proposições, 6 de criticidade ALTO e 5 em urgência. O painel publicado hoje mostra 626 proposições de 16/10 a 11/12/2026, 17 ALTO, 20 em urgência e 97 alertas, com abas novas (CEAP, Ficha, Comparar) e outro desenho de tela. Capturas refeitas.

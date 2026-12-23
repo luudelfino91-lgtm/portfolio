@@ -112,6 +112,12 @@ html.intro-on body{overflow:hidden}
 .lab-shots .phone img{display:block;width:100%;border-radius:16px;aspect-ratio:390/700;object-fit:cover;object-position:top}
 .prod-lab:hover .phone{transform:rotate(0) translateY(-6px)}
 
+.prod-shot{margin-top:4px}
+.prod-shot .browser{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 18px 44px rgba(25,19,40,.16)}
+.prod-shot .browser .bar{display:flex;gap:6px;align-items:center;padding:9px 12px;background:var(--midnight)}
+.prod-shot .browser .bar i{width:9px;height:9px;border-radius:50%;background:#3D3349}
+.prod-shot .browser .bar span{margin-left:8px;font:500 11px/1 var(--f-mono);color:#A99DB6}
+.prod-shot .browser img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top}
 .prod-hub .term{border-radius:14px;background:var(--midnight);color:#E8E1EF;font:400 13px/1.7 var(--f-mono);padding:16px 18px;overflow:hidden;border:1px solid var(--line)}
 .prod-hub .term .c{color:#8F869B}
 .prod-hub .term .k{color:#E7C3F0;font-weight:500}
