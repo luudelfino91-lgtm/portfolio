@@ -25,6 +25,19 @@ const EN = {
         tecnicas:["A 10-question diagnostic that shows the weakest module before the practice tests.","Exam Mode with 50 questions in the exam's proportions: 15 Legislation, 20 Operations, 10 Calculations and 5 Ethics.","An 80% target per module, readiness level, daily streak, achievements and a monthly leaderboard.","Email or Google sign-in, captcha-protected sign-up, terms of use and a privacy policy under LGPD.","Installable as an app, with top navigation on desktop and a bottom bar on mobile."],
         resultado:"A Beta app, open to anyone, that turns exam prep into a daily routine with per-module targets. Not affiliated with ABAC; the questions are still being reviewed by a certified professional."}
     },
+    "abc-xyz": {
+      domain:"Retail · Collections · Marketing", file:"Web app",
+      lede:"An open tool that applies one classification framework — ABC value curve, XYZ regularity and RFM — to three different markets, with the cut-off date chosen by the user.",
+      side:"Each market has an executive view and an exploration page. The Pareto curve, the ABC-XYZ matrix and the regularity split are recalculated for every cut-off, and you can slice a range of the curve by dragging the bar underneath it.",
+      kpi:{v:"3", l:"markets on one framework"}, tags:["ABC-XYZ","RFM","Pareto curve","Interactive"],
+      gallery:["Collections: 72 portfolio segments classified; 20 of them (class A) hold 71.2% of the value recovered in instalments","Pharmacy: 443 of the 1,998 classified products hold 80% of consumption value"],
+      case:{
+        pergunta:"How do you apply the same yardstick — what matters, what is regular and who is worth following — across operations that measure different things?",
+        dados:["Three cuts of the same app: pharmacy (consumption per product), collections (value recovered per portfolio segment) and marketing.","Twenty-five monthly cut-offs, from 31/12/2023 to 31/12/2025, on a rolling 12-month window.","In pharmacy, 2,000 items in the cut and 1,998 classified: 2 fall outside because they have no value in the window."],
+        tecnicas:["ABC curve on accumulated value, with the 80% (class A) and 95% (class B) thresholds drawn over the curve.","XYZ classification by demand regularity, crossed with ABC in a nine-cell matrix, each cell carrying count, value and share.","RFM over the customers or contracts eligible at the cut-off, setting aside those inactive in the window.","Items with no value in the window get their own class (ABC N) instead of entering as zero and distorting the curve."],
+        dax:"",
+        resultado:"The three markets show different concentrations under the same yardstick: in pharmacy, 443 products account for 80% of value and 71.6% have regular demand; in collections, 20 portfolio segments account for 71.2% and only 9.7% recover regularly. That is the difference between a catalogue and a debt book, read by one method."}
+    },
     "community-hub": {
       domain:"Community · Data education", file:"hub/ · in-browser tools",
       lede:"Free tools to practise data skills right in the browser: a data explorer, a SQL playground and a Python playground.",

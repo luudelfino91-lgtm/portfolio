@@ -2,7 +2,7 @@
 
 Site pessoal de portfólio com projetos de Power BI, SQL e Python aplicados a Crédito & Cobrança.
 
-> "Dez anos cobrando dívidas. Hoje, cobro respostas dos dados."
+> "Dez anos na operação de crédito. Hoje, os dados que ela usa para decidir."
 
 ## Visão geral
 
