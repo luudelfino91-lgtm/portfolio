@@ -151,7 +151,7 @@
   /* =================================================================
      TRILHO DE SEÇÕES (lado direito) e seção ativa
      ================================================================= */
-  var SECS=[["top","Início","Home"],["manifesto","Manifesto","Manifesto"],["produtos","Produtos","Products"],["projetos","Projetos","Projects"],["destaque","Reconhecimento","Recognition"],["trajetoria","Trajetória","Journey"],["stack","Stack","Stack"],["contato","Contato","Contact"]];
+  var SECS=[["top","Início","Home"],["projetos","Portfólio","Portfolio"],["produtos","Produtos","Products"],["destaque","Reconhecimento","Recognition"],["manifesto","Manifesto","Manifesto"],["trajetoria","Trajetória","Journey"],["stack","Stack","Stack"],["contato","Contato","Contact"]];
   var rail=$("#rail"), curSec="";
   function buildRail(){ if(!rail) return;
     rail.innerHTML=SECS.map(function(s){ return '<a href="#'+s[0]+'" data-sec="'+s[0]+'"><span>'+(pt()?s[1]:s[2])+'</span><i></i></a>'; }).join(""); }
