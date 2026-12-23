@@ -150,7 +150,7 @@ const EN = {
         resultado:"A pace read that goes beyond the average: the manager sees who is below target, whether performance depends on one outcome type, and where to focus support."}
     },
     "automacao-python": {
-      title:"Manual routines turned into Python", domain:"Credit & Collections · Funchal Negócios", file:"orchestrator · local dashboard",
+      title:"Manual routines turned into Python", domain:"Credit & Collections · Operations automation", file:"orchestrator · local dashboard",
       lede:"I automated the manual routines of the credit and collections operation in Python and built the monitoring that keeps everything running without anyone having to watch it. The first 13 routines measured gave the team back about 24 hours a week. Today there are 22 scheduled tasks, with a daily status, one consolidated alert and an orchestrator that tries to fix failures before calling anyone.",
       side:"",
       kpi:{v:"96 h", l:"returned per month"}, tags:["Automation","ETL","Monitoring"],

@@ -66,7 +66,7 @@ const PROJECTS = [
      dax:"",
      resultado:"Um lugar para quem está começando em dados praticar sem barreira: abre, escolhe um cenário e escreve a primeira consulta."}},
 
-  {slug:"automacao-python", lane:"automacao", domain:"Crédito & Cobrança · Funchal Negócios",
+  {slug:"automacao-python", lane:"automacao", domain:"Crédito & Cobrança · Automação da operação",
    title:"Rotinas manuais que viraram Python", file:"orquestrador · painel local", mock:"tasks",
    lede:"Automatizei em Python as rotinas manuais da operação de crédito e cobrança e construí o monitoramento que mantém tudo rodando sem ninguém precisar olhar. As 13 primeiras rotinas medidas devolveram cerca de 24 horas por semana ao time. Hoje são 22 tarefas agendadas, com status diário, um alerta consolidado e um orquestrador que tenta corrigir falhas antes de chamar alguém.",
    side:"",

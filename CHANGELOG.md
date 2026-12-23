@@ -1,5 +1,9 @@
 # Changelog
 
+## [Não lançado] — 2026-12-23 (nome da empresa fora do case interno)
+### Alterado
+- O case das automações deixa de citar a empresa: "Crédito & Cobrança · Funchal Negócios" vira "Crédito & Cobrança · Automação da operação" (em inglês, "Operations automation"). Usei esse descritor em vez de "Projeto interno" porque o cartão já traz esse selo sobre a imagem. A trajetória mantém o nome do empregador, como combinado.
+
 ## [Não lançado] — 2026-12-23 (ABC-XYZ + RFV e links de repositório)
 ### Adicionado
 - **ABC-XYZ + RFV** entra em "Ideias que saíram do papel": app aberto que aplica curva ABC, regularidade XYZ e RFV a farmácia, cobrança e marketing, com corte de data escolhido pelo usuário. Cartão, case completo (PT e EN) e duas capturas.
